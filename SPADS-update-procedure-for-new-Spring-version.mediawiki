@@ -1,4 +1,6 @@
-This document describes how to update SPADS to use a new Spring version. You need to replace <spadsRelease> by your actual SPADS release (stable, testing, unstable or contrib) in the commands listed below.
+This document describes how to update SPADS to use a new Spring version.
+
+You need to replace <spadsRelease> by your actual SPADS release (stable, testing, unstable or contrib), and <springMajorVersion> by your actual Spring major version number (for example "95") in the commands listed below.
 
 = Linux =
 
@@ -10,9 +12,15 @@ This document describes how to update SPADS to use a new Spring version. You nee
 
 = Windows =
 
+== if auto-updates are enabled (default) ==
 *update the "springDataDir" path in spads.conf for new Spring version if needed
 *restart SPADS
-*if it doesn't work, you may need to update SPADS manually with:
-    perl update.pl <spadsRelease> -A
+
+== if auto-updates are disabled ==
+*update the "springDataDir" path in spads.conf for new Spring version if needed
+*launch the Spring server binaries update manually:
+    perl update.pl <spadsRelease> <springMajorVersion> -s
+*restart SPADS
+
 
 [[Category:Autohosts]]
