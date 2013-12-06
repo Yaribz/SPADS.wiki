@@ -21,7 +21,13 @@ changes !kickban behavior to ban temporarily for one game
 == [http://planetspads.free.fr/spads/plugins/RequiredChannel.zip RequiredChannel] ==
 forces players to be in a channel before being able to join the battle
 
+== [http://planetspads.free.fr/spads/plugins/SpringieExtension.zip SpringieExtension] ==
+implements Springie/Zero-K lobby protocol extension
+
 == [http://planetspads.free.fr/spads/plugins/TrueSkillLimit.zip TrueSkillLimit] ==
 forces spectator mode based on higher/lower TrueSkill rating limits
+
+== [http://planetspads.free.fr/spads/plugins/ZeroK.zip ZeroK] ==
+implements Zero-K specific functionalities
 
 [[Category:Autohosts]]
