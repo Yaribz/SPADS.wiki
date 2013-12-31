@@ -24,4 +24,5 @@ If you want to load the plugin manually, you can use following command: "!plugin
 
 If the plugin has been loaded successfully, it should appear in "!version" and "!list plugins" outputs.
 
+__NOTOC__
 [[Category:Autohosts]]
