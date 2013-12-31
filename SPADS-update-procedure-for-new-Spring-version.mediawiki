@@ -23,4 +23,5 @@ You need to replace <spadsRelease> by your actual SPADS release (stable, testing
 *restart SPADS
 
 
+__NOTOC__
 [[Category:Autohosts]]
