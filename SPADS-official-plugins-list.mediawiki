@@ -30,4 +30,5 @@ forces spectator mode based on higher/lower TrueSkill rating limits
 == [http://planetspads.free.fr/spads/plugins/ZeroK.zip ZeroK] ==
 implements Zero-K specific functionalities
 
+__NOTOC__
 [[Category:Autohosts]]
