@@ -21,6 +21,9 @@ changes !kickban behavior to ban temporarily for one game
 == [http://planetspads.free.fr/spads/plugins/RequiredChannel.zip RequiredChannel] ==
 forces players to be in a channel before being able to join the battle
 
+== [http://planetspads.free.fr/spads/plugins/Resign.zip Resign] ==
+adds !resign command and specific vote system to resign as a team
+
 == [http://planetspads.free.fr/spads/plugins/SpringieExtension.zip SpringieExtension] ==
 implements Springie/Zero-K lobby protocol extension
 
