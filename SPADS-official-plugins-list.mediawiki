@@ -12,6 +12,9 @@ makes it possible to define your own aliases for all SPADS commands
 == [http://planetspads.free.fr/spads/plugins/DownloadArchives.zip DownloadArchives] ==
 adds !dlmap and !dlmod commands for map and mod downloads
 
+== [http://planetspads.free.fr/spads/plugins/InGameMute.zip InGameMute] ==
+adds !mute, !unmute and !mutes commands for in-game mutes
+
 == [http://planetspads.free.fr/spads/plugins/FirstWelcomeMsg.zip FirstWelcomeMsg] ==
 sends a message to a player the first time he joins the battle only
 
@@ -34,4 +37,4 @@ forces spectator mode based on higher/lower TrueSkill rating limits
 implements Zero-K specific functionalities
 
 __NOTOC__
-[[Category:Autohosts]]
+[[Category:SPADS]]
