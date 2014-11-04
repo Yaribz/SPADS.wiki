@@ -21,6 +21,9 @@ adds !mute, !unmute and !mutes commands for in-game mutes
 == [http://planetspads.free.fr/spads/plugins/KickBanNextGame.zip KickBanNextGame] ==
 changes !kickban behavior to ban temporarily for one game
 
+== [http://planetspads.free.fr/spads/plugins/RecommendedMap.zip RecommendedMap] ==
+chooses map automatically depending on game type and number of players
+
 == [http://planetspads.free.fr/spads/plugins/RequiredChannel.zip RequiredChannel] ==
 forces players to be in a channel before being able to join the battle
 
