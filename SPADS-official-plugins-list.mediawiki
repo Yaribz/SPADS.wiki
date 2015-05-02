@@ -33,6 +33,9 @@ forces players to be in a channel before being able to join the battle
 == [http://planetspads.free.fr/spads/plugins/Resign.zip Resign] ==
 adds !resign command and specific vote system to resign as a team
 
+== [http://planetspads.free.fr/spads/plugins/ReverseLookup.zip ReverseLookup] ==
+shows hostnames near IP addresses in !status output
+
 == [http://planetspads.free.fr/spads/plugins/SpringieExtension.zip SpringieExtension] ==
 implements Springie/Zero-K lobby protocol extension
 
