@@ -23,6 +23,7 @@ adds !mute, !unmute and !mutes commands for in-game mutes
 
 == [http://planetspads.free.fr/spads/plugins/KickBanNextGame.zip KickBanNextGame] ==
 changes !kickban behavior to ban temporarily for one game
+<br/><span class=warning>(obsolete since SPADS 0.11.28)</span>
 
 == [http://planetspads.free.fr/spads/plugins/RecommendedMap.zip RecommendedMap] ==
 chooses map automatically depending on game type and number of players
@@ -41,6 +42,7 @@ implements Springie/Zero-K lobby protocol extension
 
 == [http://planetspads.free.fr/spads/plugins/TrueSkillLimit.zip TrueSkillLimit] ==
 forces spectator mode based on higher/lower TrueSkill rating limits
+<br/><span class=warning>(obsolete since SPADS 0.11.30)</span>
 
 == [http://planetspads.free.fr/spads/plugins/ZeroK.zip ZeroK] ==
 implements Zero-K specific functionalities
