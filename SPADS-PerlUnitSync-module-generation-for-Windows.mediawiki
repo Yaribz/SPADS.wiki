@@ -1,3 +1,5 @@
+<span class=warning>This procedure is obsolete since SPADS 0.11.36, it is just kept here for reference. SPADS now uses the Win32::API module for unitsync library interface on Windows, it doesn't require generating Swig wrappers anymore.</span>
+
 This document describes how to generate the PerlUnitSync wrapper files for Windows. It is aimed at SPADS maintainer only. By default SPADS automatically downloads these files from maintainer's repository, so you don't need to regenerate them unless you want to compile your own wrapper for specific unitsync versions.
 
 == Requirements ==
