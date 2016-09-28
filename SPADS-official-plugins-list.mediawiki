@@ -13,7 +13,7 @@ makes it possible to define your own aliases for all SPADS commands
 adds !dlmap and !dlmod commands for map and mod downloads
 
 == [http://planetspads.free.fr/spads/plugins/DynamicMapRotation.zip DynamicMapRotation] ==
-changes rotation map list automatically according to battle context 
+changes rotation map list automatically according to battle context
 
 == [http://planetspads.free.fr/spads/plugins/FirstWelcomeMsg.zip FirstWelcomeMsg] ==
 sends a message to a player the first time he joins the battle only
@@ -24,6 +24,9 @@ adds !mute, !unmute and !mutes commands for in-game mutes
 == [http://planetspads.free.fr/spads/plugins/KickBanNextGame.zip KickBanNextGame] ==
 changes !kickban behavior to ban temporarily for one game
 <br/><span class=warning>(obsolete since SPADS 0.11.28)</span>
+
+== [http://planetspads.free.fr/spads/plugins/PreventVoteExploit.pm PreventVoteExploit] ==
+tries to prevent vote exploits using multi accounts
 
 == [http://planetspads.free.fr/spads/plugins/RecommendedMap.zip RecommendedMap] ==
 chooses map automatically depending on game type and number of players
