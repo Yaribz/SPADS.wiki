@@ -25,7 +25,7 @@ adds !mute, !unmute and !mutes commands for in-game mutes
 changes !kickban behavior to ban temporarily for one game
 <br/><span class=warning>(obsolete since SPADS 0.11.28)</span>
 
-== [http://planetspads.free.fr/spads/plugins/PreventVoteExploit.pm PreventVoteExploit] ==
+== [http://planetspads.free.fr/spads/plugins/PreventVoteExploit.zip PreventVoteExploit] ==
 tries to prevent vote exploits using multi accounts
 
 == [http://planetspads.free.fr/spads/plugins/RecommendedMap.zip RecommendedMap] ==
