@@ -1,5 +1,3 @@
-# Lobby Protocol Modification Proposal part 1: introducing a generic way to send battle data
-
 ## Why this proposal ?
 
 Currently lots of different commands are used to set/update/remove/transmit battle data: SETSCRIPTTAGS/REMOVESCRIPTTAGS, DISABLEUNITS/ENABLEUNITS/ENABLEALLUNITS, ADDSTARTRECT/REMOVESTARTRECT...
