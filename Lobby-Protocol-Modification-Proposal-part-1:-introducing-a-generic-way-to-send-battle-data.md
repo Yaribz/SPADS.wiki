@@ -19,6 +19,7 @@ The SETBATTLEDATA/REMOVEBATTLEDATA commands would work quite the same as the exi
 ### Syntax (using Spring lobby protocol description format):
 
     SETBATTLEDATA type {pair1} [{pair2}] [{pair3}] [{...}]
+    
     REMOVEBATTLEDATA type [key1] [key2] [...]
 
 
