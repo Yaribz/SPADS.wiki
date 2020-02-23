@@ -46,3 +46,27 @@ If no key parameter is provided when using REMOVEBATTLEDATA command, all the key
 
 ### Note:
 The JSON format could also be used instead of the key=value list format, but the data structure managed here is actually very simple so I'm not sure there would be any benefit.
+
+## How to manage the transition ?
+
+As usual when adding new lobby commands, a new compatibility flag should be introduced in the lobby protocol to allow lobby clients to indicate they support the new commands (SETBATTLEDATA/REMOVEBATTLEDATA).
+
+### Backward compatibility:
+
+Ideally, it should be possible to maintain total backward compatibility when implementing these new commands in uberserver.
+
+The way the battle data have been sent by lobby clients (using old or new commands) shouldn't have any impact on the way uberserver stores these battle data in memory. Both commands sets should alter the same data in uberserver memory.
+When uberserver needs to send battle data to a client (when the data have been changed or when a new client joins the battle), it could just check the compatibility flag of this client and choose the commands to use to send the data accordingly.
+That way, both clients using the old commands and clients using the new ones can be in the same battle lobby transparently.
+
+### Extensibility:
+
+The new generic commands will make it possible to add easily new battle data in the future in a backward compatible way (new battle data for the "Host" category, and possibly even new categories of battle data if needed).
+However, this means lobby clients implementing these new generic battle data management commands (SETBATTLEDATA/REMOVEBATTLEDATA) must already expect receiving unknown data in the future and silently ignore them.
+
+For example, a new battle data "ActivePreset" for the "Host" category could be added in the future to allow lobby clients to show the currently active autohost preset in their GUI.
+However we don't want to force lobby clients to implement this feature and we don't want the user to see any warning if this feature isn't implemented yet in their lobby client.
+
+To sum up:
+* For "ModOptions", "MapOptions", "EngineOptions", "UnitLimits" and "StartRects" battle data categories, the lobby clients can check the data are known and consistent (as they used to do with previous commands). If something is unexpected, the lobby clients can generate warnings to the user.
+* For "Host" or unknown battle data categories, the lobby clients should simply ignore unknown battle data.
