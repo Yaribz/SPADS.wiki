@@ -14,26 +14,26 @@ In addition:
 
 By replacing the 7 commands listed previously (SETSCRIPTTAGS/REMOVESCRIPTTAGS, DISABLEUNITS/ENABLEUNITS/ENABLEALLUNITS and ADDSTARTRECT/REMOVESTARTRECT) by 2 more generic commands: SETBATTLEDATA/REMOVEBATTLEDATA.
 
-The SETBATTLEDATA/REMOVEBATTLEDATA commands would work quite the same as the existing SETSCRIPTTAGS/REMOVESCRIPTTAGS commands except they would take an additional "type" parameter as first parameter.
+The SETBATTLEDATA/REMOVEBATTLEDATA commands would work quite the same as the existing SETSCRIPTTAGS/REMOVESCRIPTTAGS commands except they would take an additional "category" parameter as first parameter.
 
 ### Syntax (using Spring lobby protocol description format):
 
-    SETBATTLEDATA type {pair1} [{pair2}] [{pair3}] [{...}]
+    SETBATTLEDATA category {pair1} [{pair2}] [{pair3}] [{...}]
     
-    REMOVEBATTLEDATA type [key1] [key2] [...]
+    REMOVEBATTLEDATA category [key1] [key2] [...]
 
 
 
-### Allowed values for "type" parameter: "ModOptions", "MapOptions", "EngineOptions", "UnitLimits", "StartRects", "Host"
-* type=ModOptions : for all data which are currently sent using "SETSCRIPTTAGS game/modoptions/..." (i.e. only data consistent with current game according to unitsync)
-* type=MapOptions : for all data which are currently sent using "SETSCRIPTTAGS game/mapoptions/..." (i.e. only data consistent with current map according to unitsync)
-* type=EngineOptions : for all data which are currently sent using "SETSCRIPTTAGS game/..." (only "StartPosType" and "GameStartDelay" afaik ?)
-* type=UnitLimits : for all units limits which are currently managed using DISABLEUNITS/ENABLEUNITS/ENABLEALLUNITS commands (i.e. only unit names consistent with current mod according to unitsync)
-* type=StartRects : for all data which are currently managed with ADDSTARTRECT/REMOVESTARTRECT commands
-* type=Host : for host settings such as important autohost parameters which are useful to clients (the allowed host settings could be restricted at uberserver level and require approval)
+### Allowed values for "category" parameter: "ModOptions", "MapOptions", "EngineOptions", "UnitLimits", "StartRects", "Host"
+* category=ModOptions : for all data which are currently sent using "SETSCRIPTTAGS game/modoptions/..." (i.e. only data consistent with current game according to unitsync)
+* category=MapOptions : for all data which are currently sent using "SETSCRIPTTAGS game/mapoptions/..." (i.e. only data consistent with current map according to unitsync)
+* category=EngineOptions : for all data which are currently sent using "SETSCRIPTTAGS game/..." (only "StartPosType" and "GameStartDelay" afaik ?)
+* category=UnitLimits : for all units limits which are currently managed using DISABLEUNITS/ENABLEUNITS/ENABLEALLUNITS commands (i.e. only unit names consistent with current mod according to unitsync)
+* category=StartRects : for all data which are currently managed with ADDSTARTRECT/REMOVESTARTRECT commands
+* category=Host : for host settings such as important autohost parameters which are useful to clients (the allowed host settings could be restricted at uberserver level and require approval)
 
-For all types except "StartRects" and "Host", maybe uberserver should convert the keys and values to lowercase (to keep same behavior as previously with SETSCRIPTTAGS).
-If no key parameter is provided when using REMOVEBATTLEDATA command, all the keys for the specified type are removed.
+For all categories except "StartRects" and "Host", maybe uberserver should convert the keys and values to lowercase (to keep same behavior as previously with SETSCRIPTTAGS).
+If no key parameter is provided when using REMOVEBATTLEDATA command, all the keys for the specified category are removed.
 
 ### Examples: (`<SP>` = space character, `<TAB>` = tabulation character)
 
