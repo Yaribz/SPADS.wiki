@@ -59,7 +59,7 @@ The way the battle data have been sent by lobby clients (using old or new comman
 When uberserver needs to send battle data to a client (when the data have been changed or when a new client joins the battle), it could just check the compatibility flag of this client and choose the commands to use to send the data accordingly.
 That way, both clients using the old commands and clients using the new ones can be in the same battle lobby transparently.
 
-### Extensibility:
+### Forward compatibility / Extensibility:
 
 The new generic commands will make it possible to add easily new battle data in the future in a backward compatible way (new battle data for the "Host" category, and possibly even new categories of battle data if needed).
 However, this means lobby clients implementing these new generic battle data management commands (SETBATTLEDATA/REMOVEBATTLEDATA) must already expect receiving unknown data in the future and silently ignore them.
