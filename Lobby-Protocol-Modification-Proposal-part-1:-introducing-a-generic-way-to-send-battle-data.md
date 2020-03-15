@@ -53,7 +53,7 @@ As usual when adding new lobby commands, a new compatibility flag should be intr
 
 ### Backward compatibility:
 
-Ideally, it should be possible to maintain total backward compatibility when implementing these new commands in uberserver.
+Ideally, it should be possible to maintain total backward compatibility for legacy battle data categories ("ModOptions", "MapOptions", "EngineOptions", "UnitLimits" and "StartRects") when implementing these new commands in uberserver. For new battle data categories however ("Host" and any battle data category which could be added in the future), the data should simply not be sent to old lobby clients not supporting the new commands.
 
 The way the battle data have been sent by lobby clients (using old or new commands) shouldn't have any impact on the way uberserver stores these battle data in memory. Both commands sets should alter the same data in uberserver memory.
 When uberserver needs to send battle data to a client (when the data have been changed or when a new client joins the battle), it could just check the compatibility flag of this client and choose the commands to use to send the data accordingly.
