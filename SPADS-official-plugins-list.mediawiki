@@ -3,8 +3,14 @@ This page lists all official SPADS plugins, with basic descriptions (more inform
 == [http://planetspads.free.fr/spads/plugins/AutoPauseOnVote.pm AutoPauseOnVote] ==
 automatically pauses the game when a vote is called
 
+== [http://planetspads.free.fr/spads/plugins/AutoRegister.zip AutoRegister] ==
+automatically registers the lobby account used by SPADS if needed
+
 == [http://planetspads.free.fr/spads/plugins/AutoSpec.zip AutoSpec] ==
 automatically warns/specs unsync/unready players with configurable delays and thresholds
+
+== [http://planetspads.free.fr/spads/plugins/ClusterManager.zip ClusterManager] ==
+turns a SPADS instance into a manager of clusters of SPADS instances
 
 == [http://planetspads.free.fr/spads/plugins/CustomAliases.zip CustomAliases] ==
 makes it possible to define your own aliases for all SPADS commands
@@ -20,10 +26,6 @@ sends a message to a player the first time he joins the battle only
 
 == [http://planetspads.free.fr/spads/plugins/InGameMute.zip InGameMute] ==
 adds !mute, !unmute and !mutes commands for in-game mutes
-
-== [http://planetspads.free.fr/spads/plugins/KickBanNextGame.zip KickBanNextGame] ==
-changes !kickban behavior to ban temporarily for one game
-<br/><span class=warning>(obsolete since SPADS 0.11.28)</span>
 
 == [http://planetspads.free.fr/spads/plugins/PreventVoteExploit.zip PreventVoteExploit] ==
 tries to prevent vote exploits using multi accounts
@@ -42,10 +44,6 @@ shows hostnames near IP addresses in !status output
 
 == [http://planetspads.free.fr/spads/plugins/SpringieExtension.zip SpringieExtension] ==
 implements Springie/Zero-K lobby protocol extension
-
-== [http://planetspads.free.fr/spads/plugins/TrueSkillLimit.zip TrueSkillLimit] ==
-forces spectator mode based on higher/lower TrueSkill rating limits
-<br/><span class=warning>(obsolete since SPADS 0.11.30)</span>
 
 == [http://planetspads.free.fr/spads/plugins/ZeroK.zip ZeroK] ==
 implements Zero-K specific functionalities
