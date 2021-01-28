@@ -44,7 +44,7 @@ As explained in introduction, the current stable release of <code>Inline::Python
 <code><nowiki>cpanm https://github.com/Yaribz/inline-python-pm.git</nowiki></code>
 
 <br>
-If for some reason the installation from my fork fails, you can try to install the stable release of <code>Inline::Python</code> instead. Unfortunately, the current stable release of <code>Inline::Python</code> doesn't install automatically on Windows due to broken Python libraries detection and one test which is coded for Linux system only and which must be skipped. Consequently, <code>cpanminus</code> must be run in interactive mode and with a flag to force installation despite the failing test, using this command:<br>
+If for some reason the installation of the latest version of <code>Inline::Python</code> fails, you can try to install the stable release instead. Unfortunately, the current stable release of <code>Inline::Python</code> doesn't install automatically on Windows due to broken Python installation detection and one test which is coded for Linux system only and which must be skipped. Consequently, <code>cpanminus</code> must be run in interactive mode and with a flag to force installation despite the failing test, using this command:<br>
 <code>cpanm --interactive -f Inline::Python</code>
 
 The install script will then ask 4 questions:
