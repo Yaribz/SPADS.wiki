@@ -33,19 +33,18 @@ To install <code>Inline::Python</code> using <code>cpan</code>, simply enter fol
 <br>
 = Installing Inline::Python on Windows =
 <br>
-== Method 1: Using cpanminus to install latest version from GitHub ==
-<code>cpanminus</code> is a lightweight package manager for Perl, which is able to install Perl modules directly from Git repositories. This is very useful for <code>Inline::Python</code> installation because only the latest version from the module maintainer repository includes the fix for Perl string conversions with Python 3.
+== Step 1: Installing cpanminus ==
+<code>cpanminus</code> is a lightweight module manager for Perl, which is able to install Perl modules directly from Git repositories and allows interactive mode installations.
 
-If your are using Strawberry Perl, <code>cpanminus</code> should be pre-installed (you can check it by trying the <code>cpanm</code> command in a console windows). If you are using another Perl distribution and <code>cpanminus</code> isn't pre-installed, you should be able to use the packet manager of your Perl distribution (<code>ppm</code> for example for old ActiveState Perl releases) to install <code>cpanminus</code>. You can also use <code>cpan</code> to install it using following command: <code>cpan cpanminus</code>
+If your are using Strawberry Perl, <code>cpanminus</code> should be pre-installed (you can check it by trying the <code>cpanm</code> command in a console windows). If you are using another Perl distribution and <code>cpanminus</code> isn't pre-installed, you should be able to use the packet manager of your Perl distribution (<code>ppm</code> for example for old ActiveState Perl releases) to install <code>cpanminus</code>. You can also use the generic default Perl module manager <code>cpan</code> to install it using following command: <code>cpan cpanminus</code>
 
-Once you have checked that <code>cpanminus</code> is installed, you are ready to install the latest version of <code>Inline::Python</code>. Unfortunately, the latest version of <code>Inline::Python</code> on the module maintainer repository has some problems regarding Windows installation. I created my own fork on GitHub to fix these installation problems. As long as the module maintainer didn't merge my fixes in his repository, I recommend using my fork to install the latest version of <code>Inline::Python</code> on Windows, using following command:<br>
+<br>
+== Step 2: Using cpanminus to install Inline::Python ==
+As explained in introduction, the current stable release of <code>Inline::Python</code> suffers from the string conversion bug with Python 3, so it is recommended to install the latest version instead. Unfortunately, the installation script included in the latest version on the module maintainer repository has some problems when installing on Windows. I created my own fork on GitHub to fix these installation problems. As long as the module maintainer didn't merge my fixes in his repository, I recommend using my fork to install the latest version of <code>Inline::Python</code> on Windows, using following command:<br>
 <code><nowiki>cpanm https://github.com/Yaribz/inline-python-pm.git</nowiki></code>
 
 <br>
-== Method 2: Using cpan ==
-<code>cpan</code> is the standard tool included with Perl to install modules from the [https://www.cpan.org/ Comprehensive Perl Archive Network]. However, only the current stable releases of the modules can easily be installed this way. As explained in introduction, the current stable release of <code>Inline::Python</code> suffers from the string conversion bug with Python 3, so this method is only recommended if you don't plan to use Python 3 or if the previous installation method based on <code>cpanminus</code> failed.
-
-Unfortunately, the current stable release of <code>Inline::Python</code> doesn't install automatically on Windows due to broken Python libraries detection and one test which is coded for Linux system only and which must be skipped. Consequently, <code>cpan</code> must be run in ineractive mode and with a flag to force installation despite the failing test, using this command:<br>
+If for some reason the installation from my fork fails, you can try to install the stable release of <code>Inline::Python</code> instead. Unfortunately, the current stable release of <code>Inline::Python</code> doesn't install automatically on Windows due to broken Python libraries detection and one test which is coded for Linux system only and which must be skipped. Consequently, <code>cpanminus</code> must be run in interactive mode and with a flag to force installation despite the failing test, using this command:<br>
 <code>cpanm --interactive -f Inline::Python</code>
 
 The install script will then ask 4 questions:
