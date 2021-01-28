@@ -1,28 +1,29 @@
-= Perl language prerequisites =
+= Introduction =
 
-SPADS is coded in Perl, and expects plugins coded in Perl. It should be possible to write plugins in other languages, using wrappers and modules such as [http://search.cpan.org/dist/Inline-Python/Python.pod Inline-Python] for Python, but this tutorial will only speak about the simplest way to write SPADS plugins, which is using Perl.
+SPADS is an autohost system coded in Perl, it supports both Perl and Python plugins. This tutorial deals with Perl plugin development only (for Python plugin development another tutorial is available [https://springrts.com/wiki/SPADS_plugin_development_(Python) here]).
 
-SPADS plugins are object-oriented Perl modules. If you don't know Perl basics, you can take a look at [http://perldoc.perl.org/5.14.1/perlintro.html this brief introduction to Perl].
+SPADS plugins are object-oriented modules. It is strongly recommended to already know Perl basics before starting Perl plugin development (a brief introduction to Perl is available [https://perldoc.perl.org/perlintro here]).
 
+<br>
 = Simple plugin tutorial (HelloWorld) =
 
 In this section we are going to write our first SPADS plugin. So let's start simple with a good old "Hello world". The plugin will answer "Hello World" to anyone saying "Hello" in a private message to SPADS.
 
 == Choosing our template ==
 
-Some plugin templates are available to help you bootstrap your plugin development. The commented versions of these templates are available [http://planetspads.free.fr/spads/plugins/templates/commented/ here], while the raw versions (without comment) are available [http://planetspads.free.fr/spads/plugins/templates/raw/ here].
+Some plugin templates are available to help you bootstrap your plugin development. The commented versions of these templates are available [http://planetspads.free.fr/spads/plugins/templates/commented/ here], while the raw versions (without comment) are available [http://planetspads.free.fr/spads/plugins/templates/raw/ here] (the <code>.py</code> files must be ignored for this tutorial, these are the Python versions of the templates).
 
-Our first plugin will be very basic, so we will use the simplest template: "MySimplePlugin.pm". Let's download [http://planetspads.free.fr/spads/plugins/templates/commented/MySimplePlugin.pm the commented version of this template] and open it with our favorite editor. As you can see, the code is heavily commented (actually every single line of code is explained), so I won't go into further details here. Now that you've read and understood the commented template, let's actually start plugin development.
+Our first plugin will be very basic, so we will use the simplest template: <code>MySimplePlugin.pm</code>. Let's download [http://planetspads.free.fr/spads/plugins/templates/commented/MySimplePlugin.pm the commented version of this template] and open it with our favorite editor. As you can see, the code is heavily commented (actually every single line of code is explained), so I won't go into further details here. Now that you've read and understood the commented template, let's actually start plugin development.
 
 == Adapting the template ==
 
-First we must name our plugin. Let's call it "HelloWorld". We have to rename the downloaded template from "MySimplePlugin.pm" to "HelloWorld.pm", and edit it to replace "MySimplePlugin" by "HelloWorld" in the source code.
+First we must name our plugin. Let's call it <code>HelloWorld</code>. We have to rename the downloaded template from <code>MySimplePlugin.pm</code> to <code>HelloWorld.pm</code>, and edit it to replace <code>MySimplePlugin</code> by <code>HelloWorld</code> in the source code.
 
 == Checking SPADS plugin system ==
 
-Before going into actually writing new code, let's just check that the plugin works in SPADS (if not done yet, you have to configure the [http://planetspads.free.fr/spads/doc/spadsDoc_All.html#global:pluginsDir SPADS plugins directory] in your spads.conf configuration file and reload SPADS configuration).
+Before going into actually writing new code, let's just check that the plugin works in SPADS (if not done yet, you have to configure the [http://planetspads.free.fr/spads/doc/spadsDoc_All.html#global:pluginsDir SPADS plugins directory] in your <code>spads.conf</code> configuration file and reload SPADS configuration).
 
-We have to move our new plugin (HelloWorld.pm) in the SPADS plugins directory so that SPADS can find it. Then, as a privileged SPADS user, we can type following command (in a private message to SPADS for example): "!plugin HelloWorld load". SPADS should answer "Loaded plugin HelloWorld.", which indicates the plugin has been loaded successfully.
+We have to move our new plugin (<code>HelloWorld.pm</code>) in the SPADS plugins directory so that SPADS can find it. Then, as a privileged SPADS user, we can type following command (in a private message to SPADS for example): <code>!plugin HelloWorld load</code>. SPADS should answer <code>Loaded plugin HelloWorld.</code>, which indicates the plugin has been loaded successfully.
 
 If all is ok, we can let this SPADS instance running like this, we will get back to it later.
 
@@ -30,13 +31,12 @@ If all is ok, we can let this SPADS instance running like this, we will get back
 
 Writing plugin code mainly consists in implementing plugin callbacks and calling plugin API functions, as specified in [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html SPADS plugin API documentation].
 
-So we want our plugin to react to some private messages sent to SPADS. To do so we have to implement a plugin callback function which is called by SPADS core each time a lobby private message is received: this is the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onPrivateMsg-userName-message onPrivateMsg] event-based callback.
+So we want our plugin to react to some private messages sent to SPADS. To do so we have to implement a plugin callback function which is called by SPADS core each time a lobby private message is received: this is the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onPrivateMsg-self-userName-message onPrivateMsg] event-based callback.
 
 We also want our plugin to send a private message, to do so we can call the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#sayPrivate-user-message sayPrivate].
 
-Now that we have identified the API functions that we need, we can actually implement our plugin. Here is a commented implementation example of the "onPrivateMsg" callback, which will answer "Hello World" to anyone saying "Hello" in a private message to SPADS:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
+Now that we have identified the API functions that we need, we can actually implement our plugin. Here is a commented implementation example of the <code>onPrivateMsg</code> callback, which will answer <code>Hello World</code> to anyone saying <code>Hello</code> in a private message to SPADS:
+<syntaxhighlight lang="perl">
   sub onPrivateMsg {
     
     # $self is the plugin object (first parameter of all plugin callbacks)
@@ -56,18 +56,17 @@ Now that we have identified the API functions that we need, we can actually impl
     # for other SPADS processing
     return 0;
     
-  }
-|}
+  }</syntaxhighlight>
 
-
-All we have to do now is adding this callback declaration in our HelloWorld.pm file located in SPADS plugins directory. We obtain [http://planetspads.free.fr/spads/plugins/tutorials/HelloWorld.pm this fully functional HelloWorld plugin].
+All we have to do now is adding this callback declaration in our <code>HelloWorld.pm</code> file located in SPADS plugins directory. We obtain [http://planetspads.free.fr/spads/plugins/tutorials/HelloWorld.pm this fully functional HelloWorld plugin].
 
 == Testing our plugin ==
 
-Let's test this plugin in SPADS. First, since we modified the plugin source code, we have to tell SPADS to reload the plugin as follows: "!plugin HelloWorld reload". SPADS should answer "Reloaded plugin HelloWorld.", which indicates the plugin has been reloaded successfully.
+Let's test this plugin in SPADS. First, since we modified the plugin source code, we have to tell SPADS to reload the plugin as follows: <code>!plugin HelloWorld reload</code>. SPADS should answer <code>Reloaded plugin HelloWorld.</code>, which indicates the plugin has been reloaded successfully.
 
-Finally, just say "Hello" to SPADS in a private message. Congratulations for your first SPADS plugin! ;)
+Finally, just say <code>Hello</code> to SPADS in a private message. Congratulations for your first SPADS plugin! ;)
 
+<br>
 = Configurable plugin tutorial (ForbiddenWords) =
 
 In this section we are going to write our first configurable SPADS plugin (a configurable plugin has its own configuration file, named after the plugin name but with ".conf" extension). This plugin will monitor all messages said by players in the battle lobby, and will kick players who use swear words.
@@ -97,8 +96,7 @@ First, let's take a look at the configuration file example. This is a just a bas
   immuneLevel:100|0-140
 |}
 Then we must prepare the plugin template itself, by renaming it from "MyConfigurablePlugin.pm" to "ForbiddenWords.pm" and editing it to replace "MyConfigurablePlugin" by "ForbiddenWords" in the source code. We must also adapt the template so that it uses the configuration settings we chose. This is done by modifying the %globalPluginParams and %presetPluginParam declarations as follows:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
+<syntaxhighlight lang="perl">
   # We define one global setting "words" and one preset setting "immuneLevel".
   # "words" has no type associated (no restriction on allowed values)
   # "immuneLevel" must be an integer or an integer range
@@ -106,12 +104,12 @@ Then we must prepare the plugin template itself, by renaming it from "MyConfigur
   # setting types)
   my %globalPluginParams = ( words => [] );
   my %presetPluginParams = ( immuneLevel => ['integer','integerRange'] );
-|}
+</syntaxhighlight>
+
 == Writing plugin code ==
 
 We want our plugin to react to messages said in the battle lobby. There is no dedicated callback for this event in [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html SPADS plugin API documentation], so we have to set up our own handler on the [http://springrts.com/dl/LobbyProtocol/ProtocolDescription.html#SAIDBATTLE:server SAIDBATTLE lobby command]. To do so we have to call the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#addLobbyCommandHandler-handlers-priority-caller addLobbyCommandHandler]. We will call this function at the end of our plugin constructor as follows, so that it will be set up directly when the plugin is loaded:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
+<syntaxhighlight lang="perl">
     [...]
     
     # We set up a lobby command handler on SAIDBATTLE
@@ -121,10 +119,9 @@ We want our plugin to react to messages said in the battle lobby. There is no de
     return $self;
     
   }
-|}
-However, if SPADS is disconnected from the lobby due to network problems for example, all lobby handlers are automatically removed. So we must re-add them each time we connect to lobby server. This can be done using the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onLobbyConnected-lobbyInterface onLobbyConnected] event-based callback as follows:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
+</syntaxhighlight>
+However, if SPADS is disconnected from the lobby due to network problems for example, all lobby handlers are automatically removed. So we must re-add them each time we connect to lobby server. This can be done using the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onLobbyConnected-self-lobbyInterface onLobbyConnected] event-based callback as follows:
+<syntaxhighlight lang="perl">
   # This callback is called each time we (re)connect to the lobby server
   sub onLobbyConnected {
     
@@ -134,10 +131,9 @@ However, if SPADS is disconnected from the lobby due to network problems for exa
     addLobbyCommandHandler({SAIDBATTLE => \&hLobbySaidBattle});
     
   }
-|}
-Also, it is a good practice to remove any handler we have added when the plugin is unloaded. To do so we must implement the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onUnload onUnload] event-based callback as follows:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
+</syntaxhighlight>
+Also, it is a good practice to remove any handler we have added when the plugin is unloaded. To do so we must implement the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onUnload-self-context onUnload] event-based callback as follows:
+<syntaxhighlight lang="perl">
   # This callback is called when the plugin is unloaded
   sub onUnload {
     
@@ -145,7 +141,7 @@ Also, it is a good practice to remove any handler we have added when the plugin 
     removeLobbyCommandHandler(['SAIDBATTLE']);
     
   }
-|}
+</syntaxhighlight>
 Finally, we have to implement our SAIDBATTLE handler "hLobbySaidBattle". In this handler we need to perform following operations:
 * skip processing if the user is the autohost itself: we need to access SPADS configuration to compare the user name with the [http://planetspads.free.fr/spads/doc/spadsDoc_All.html#global:lobbyLogin lobbyLogin] setting value. So we will need the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#getSpadsConf getSpadsConf].
 * perform processing according to our configuration ("words" and "immuneLevel" settings): we need to access our plugin configuration, so we will need the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#getPluginConf-pluginName-caller getPluginConf].
@@ -154,8 +150,7 @@ Finally, we have to implement our SAIDBATTLE handler "hLobbySaidBattle". In this
 * send a [http://springrts.com/dl/LobbyProtocol/ProtocolDescription.html#KICKFROMBATTLE:client KICKFROMBATTLE] lobby command to kick a user: we will use the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#queueLobbyCommand-lobbyCommand queueLobbyCommand].
 
 Here is a commented implementation example of this "hLobbySaidBattle" handler, which will kick any non-privileged user saying a forbidden word in the battle lobby:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
+<syntaxhighlight lang="perl">
   # This is the handler we set up on SAIDBATTLE lobby command.
   # It is called each time a player says something in the battle lobby.
   sub hLobbySaidBattle {
@@ -195,7 +190,7 @@ Here is a commented implementation example of this "hLobbySaidBattle" handler, w
     }
   
   }
-|}
+</syntaxhighlight>
 Once we put all that together, we obtain [http://planetspads.free.fr/spads/plugins/tutorials/ForbiddenWords.pm this fully functional ForbiddenWords] plugin and [http://planetspads.free.fr/spads/plugins/tutorials/ForbiddenWords.conf its associated configuration file].
 
 == Testing our plugin ==
@@ -204,6 +199,7 @@ To test our plugin, we have to put the plugin module in [http://planetspads.free
 
 Then we load the plugin as follows: "!plugin ForbiddenWords load". And finally, as an unprivileged user we can try to say some forbidden words in the battle lobby and we should get kicked by the plugin.
 
+<br>
 = New-command plugin tutorial (TimePlugin) =
 
 In this section we are going to write a plugin which implements a new command for SPADS. Such plugins are configurable plugins like the one we wrote just before, with 2 additional files to configure the new commands. This plugin will give current time when someone types "!time".
@@ -232,26 +228,23 @@ Now we need to write the help information for our new command. This is done in t
 The new-command plugin template that we used to initialize our plugin already defines a new command named "myCommand", so all we have to do is to edit our plugin file ( TimePlugin.pm ) and replace this command by our own "time" command:
 
 First, let's modify the code which sets up the new SPADS command handler using the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#addSpadsCommandHandler-handlers-replace-0 addSpadsCommandHandler]. This call is located in the plugin constructor. We edit it so that it becomes:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
+<syntaxhighlight lang="perl">
   [...]
   # We declare our new command and the associated handler
   addSpadsCommandHandler({time => \&hSpadsTime});
   [...]
-|}
-We must modify the same way the code which removes this SPADS handler using the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#removeSpadsCommandHandler-commands removeSpadsCommandHandler] in the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onUnload onUnload] event-based callback:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
+</syntaxhighlight>
+We must modify the same way the code which removes this SPADS handler using the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#removeSpadsCommandHandler-commands removeSpadsCommandHandler] in the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onUnload-self-context onUnload] event-based callback:
+<syntaxhighlight lang="perl">
   [...]
   # We remove our new command handler
   removeSpadsCommandHandler(['time']);
   [...]
-|}
+</syntaxhighlight>
 Finally, we must replace the handler example "hMyCommand" by our own handler "hSpadsTime". In order to answer to the user issuing the command, we can use the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#answer-message answer], which will send an answer message to the user in the same way he sent the command (private message, battle lobby...).
 
 Here is an implementation example for this basic command:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
+<syntaxhighlight lang="perl">
   # This is the handler for our new command
   sub hSpadsTime {
     my ($source,$user,$p_params,$checkOnly)=@_;
@@ -264,7 +257,7 @@ Here is an implementation example for this basic command:
     
     answer("Current local time: $time[2]:$time[1]:$time[0]");
   }
-|}
+</syntaxhighlight>
 
 Once we put all that together, we obtain [http://planetspads.free.fr/spads/plugins/tutorials/TimePlugin.pm this fully functional TimePlugin] plugin, and its associated [http://planetspads.free.fr/spads/plugins/tutorials/TimePlugin.conf configuration file], [http://planetspads.free.fr/spads/plugins/tutorials/TimePluginCmd.conf command rights configuration file] and [http://planetspads.free.fr/spads/plugins/tutorials/TimePluginHelp.dat command help file].
 
