@@ -12,7 +12,11 @@ Unfortunately the current stable release of this module suffers from a bug which
 
 The first step consists in installing <code>cpanminus</code> (if not already installed on your system). To do that you can usually use the package manager of your Linux distribution. For example, for Debian based distributions: <code>apt-get install cpanminus</code>, or for Red Hat based distributions: <code>dnf install perl-App-cpanminus</code> (for other cases, check [https://metacpan.org/pod/App::cpanminus#INSTALLATION the INSTALLATION section of cpanminus documentation]).
 
-Once <code>cpanminus</code> is installed, it can be used to install the latest version of <code>Inline::Python</code> from module maintainer's repository. This can be done simply by entering following command (with root privileges if you are using the system Perl):<br>
+In order to be able to install Perl package directly from Git repositories, Git must also be installed on the system. This can be done using following command for example on Debian based distributions: <code>apt-get install git</code>
+
+Finally, building the <code>Inline::Python</code> module requires having Python headers available on the system, as well as the <code>distutils</code> Python package. You can install them using following command for example on Debian based distributions: <code>apt-get install python3-dev python3-distutils</code>
+
+Once <code>cpanminus</code> and the dependencies are installed, <code>cpanminus</code> can be used to install the latest version of <code>Inline::Python</code> from module maintainer's repository. This can be done simply by entering following command (with root privileges if you are using the system Perl):<br>
 <code><nowiki>cpanm https://github.com/niner/inline-python-pm.git</nowiki></code>
 
 <br>
