@@ -9,6 +9,9 @@ automatically registers the lobby account used by SPADS if needed
 == [http://planetspads.free.fr/spads/plugins/AutoSpec.zip AutoSpec] ==
 automatically warns/specs unsync/unready players with configurable delays and thresholds
 
+== [http://planetspads.free.fr/spads/plugins/ClientStatusEvents.zip ClientStatusEvents] ==
+extends the plugin API with new event-based callbacks on client status changes
+
 == [http://planetspads.free.fr/spads/plugins/ClusterManager.zip ClusterManager] ==
 turns a SPADS instance into a manager of clusters of SPADS instances
 
