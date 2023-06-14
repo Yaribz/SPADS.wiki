@@ -2,21 +2,26 @@
 ----
 
 == Support ==
-*[http://springrts.com/phpbb/viewtopic.php?f=1&t=17130 Discussion in Spring forums]
+*[https://github.com/Yaribz/SPADS/blob/master/INSTALL.md Installation]
+*[https://springrts.com/phpbb/viewtopic.php?f=1&t=17130 Discussion in Spring forums]
 *[http://github.com/Yaribz/SPADS/issues Issue tracker]
+
 == Reference documents ==
 *[http://planetspads.free.fr/spads/doc/spadsDoc.html Commands and settings reference guide]
 *[http://planetspads.free.fr/spads/conf/templates/ Configuration templates]
 *[http://springrts.com/wiki/SPADS_official_plugins_list Official plugins list]
 == Memos ==
 *[http://springrts.com/wiki/SPADS_update_procedure_for_new_Spring_version SPADS update procedure for new Spring version]
-*[http://planetspads.free.fr/spads/repository/UPDATE SPADS manual update procedure for new major SPADS version]
+*[https://github.com/Yaribz/SPADS/blob/master/UPDATE.md Manual procedure for major SPADS update]
 *[http://springrts.com/wiki/SPADS_plugin_install_notes Plugin installation notes]
-*[http://springrts.com/wiki/SPADS_PerlUnitSync_module_generation_for_Windows PerlUnitSync module generation for Windows]
+
 == Development ==
+*[https://github.com/Yaribz/SPADS Source code]
 *[http://planetspads.free.fr/spads/repository/CHANGELOG Detailed changelog]
 *[http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html Plugin API documentation]
-*[http://springrts.com/wiki/SPADS_plugin_development Plugin development tutorials]
+*[http://springrts.com/wiki/SPADS_plugin_development Plugin development tutorials (Perl)]
+*[http://springrts.com/wiki/SPADS_plugin_development_(Python) Plugin development tutorials (Python)]
 
 __NOTOC__
 [[Category:Autohosts]]
+[[Category:SPADS]]
