@@ -25,7 +25,7 @@
 
   Note 2: Installation may take a long time, depending on your Internet connection speed.
 
-# Step 4: Launch SPADS:
+# Step 4: Launch SPADS
 
 * From SPADS installation directory (in Windows command prompt), launch SPADS as follows:
 
