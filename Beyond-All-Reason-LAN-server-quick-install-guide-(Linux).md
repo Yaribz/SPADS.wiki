@@ -43,9 +43,9 @@
 
   Note: Installation may take a long time, depending on your Internet connection speed.
 
-# Step 3: Launch SPADS:
+# Step 3: Launch SPADS
 
-* Launch SPADS:
+* From SPADS installation directory, launch SPADS as follows:
 
   ```
   perl spads.pl etc/spads.conf
