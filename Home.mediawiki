@@ -13,6 +13,7 @@
 *[http://springrts.com/wiki/SPADS_update_procedure_for_new_Spring_version SPADS update procedure for new Spring version]
 *[https://github.com/Yaribz/SPADS/blob/master/UPDATE.md Manual procedure for major SPADS update]
 *[http://springrts.com/wiki/SPADS_plugin_install_notes Plugin installation notes]
+*[https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-LAN-server-quick-install-guide-(Windows) Beyond All Reason LAN server quick install guide (Windows)]
 
 == Development ==
 *[https://github.com/Yaribz/SPADS Source code]
