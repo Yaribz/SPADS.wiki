@@ -1,3 +1,5 @@
+This quick install guide explains how to install a fully operational dedicated LAN server for Beyond All Reason on a Linux system (an Internet connection is required during installation). If an Internet connection is available when the server is running it will automatically update all the Beyond All Reason components (engine, game and maps) to follow the versions used on the official Beyond All Reason lobby server.
+
 **_Warning: this install procedure downloads a lot of data using your Internet connection (about 1,1 GB for the game itself, and 15 GB for the maps)_**
 
 # Step 1: Install Perl for Windows
