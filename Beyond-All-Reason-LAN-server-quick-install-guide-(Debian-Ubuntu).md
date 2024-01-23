@@ -1,0 +1,42 @@
+**_Warning: this install procedure downloads a lot of data using your Internet connection (about 1,1 GB for the game itself, and 15 GB for the maps)_**
+
+# Step 1: Install required Perl modules
+
+* Install following Perl modules: `FFI::Platypus`, `IO::Socket::SSL`, `DBD::SQLite` and `AnyEvent`
+
+  ```
+  sudo apt-get install libffi-platypus-perl libio-socket-ssl-perl libdbd-sqlite3-perl libanyevent-perl
+  ```
+
+# Step 2: Install SPADS for Beyond All Reason LAN server
+
+* Create the installation folder (for example: `$HOME/spads` )
+
+  ```
+  mkdir $HOME/spads
+  ```
+
+* Extract into this folder the installation package from `http://planetspads.free.fr/spads/installer/spadsInstaller.tar`
+
+  ```
+  cd $HOME/spads
+  wget http://planetspads.free.fr/spads/installer/spadsInstaller.tar -qO - | tar x
+  ```
+
+* Launch the installer in automatic mode for Beyond All Reason LAN server
+
+  ```
+  perl spadsInstaller.pl --auto BarLanServer
+  ```
+
+  Note: Installation may take a long time, depending on your Internet connection speed.
+
+# Step 3: Launch SPADS:
+
+* Launch SPADS:
+
+  ```
+  perl spads.pl etc/spads.conf
+  ```
+
+  Note: The first run may take a long time, as all archive files downloaded previously are scanned to cache metadata and checksums.
