@@ -22,6 +22,7 @@
 *[http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html Plugin API documentation]
 *[http://springrts.com/wiki/SPADS_plugin_development Plugin development tutorials (Perl)]
 *[http://springrts.com/wiki/SPADS_plugin_development_(Python) Plugin development tutorials (Python)]
+*[https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-client-configuration-to-connect-to-a-local-server Beyond All Reason client configuration to connect to a local server]
 
 __NOTOC__
 [[Category:Autohosts]]
