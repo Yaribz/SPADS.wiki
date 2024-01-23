@@ -13,7 +13,7 @@
 
 * Create the installation folder (for example: `C:\spads` )
 * Download into this folder the installation package `spadsInstaller.tar` from http://planetspads.free.fr/spads/installer/
-* In Windows command prompt, extract the installation package and launch the installer:
+* In Windows command prompt, extract the installation package and launch the installer in automatic mode:
 
   ```
   cd C:\spads
