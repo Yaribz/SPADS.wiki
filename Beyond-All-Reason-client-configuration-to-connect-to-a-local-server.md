@@ -1,4 +1,4 @@
-This guide explains how to configure the Beyond All Reason client "Chobby" to connect to an alternate lobby server, but it is also possible to use an alternate lobby client such as [SkyLobby](https://github.com/skynet-gh/skylobby/releases/latest) (for Windows systems, use the `skylobby-windows.msi` asset).
+This guide explains how to configure the Beyond All Reason client "Chobby" to connect to an alternate lobby server, but it is also possible to use an alternate lobby client for this purpose such as [SkyLobby](https://github.com/skynet-gh/skylobby/releases/latest) (in this case, for Windows systems download the `skylobby-windows.msi` asset).
 
 # Step 1: Enable "dev" mode for the Beyond All Reason client (Chobby)
 
