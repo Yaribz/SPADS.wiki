@@ -1,4 +1,4 @@
-**_Warning: this install procedure downloads a lot of data using your Internet connection (about 1,1 GB for the game itself, and 15 GB for the maps)._**
+**_Warning: this install procedure downloads a lot of data using your Internet connection (about 1,1 GB for the game itself, and 15 GB for the maps)_**
 
 # Step 1: Install Perl for Windows
 
