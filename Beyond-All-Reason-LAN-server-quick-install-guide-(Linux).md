@@ -4,8 +4,20 @@
 
 * Install following Perl modules: `FFI::Platypus`, `IO::Socket::SSL`, `DBD::SQLite` and `AnyEvent`
 
+  For example, for Debian/Ubuntu based distributions:
   ```
   sudo apt-get install libffi-platypus-perl libio-socket-ssl-perl libdbd-sqlite3-perl libanyevent-perl
+  ```
+
+  For RedHat/Fedora/CentOS based distributions:
+  ```
+  sudo dnf install perl-FFI-Platypus perl-IO-Socket-SSL perl-DBD-SQLite perl-AnyEvent
+  ```
+
+  If your Linux distribution doesn't provide precompiled packages for these Perl modules, you can still install them using the standard `cpan` Perl utility:
+
+  ```
+  cpan FFI::Platypus IO::Socket::SSL DBD::SQLite AnyEvent
   ```
 
 # Step 2: Install SPADS for Beyond All Reason LAN server
