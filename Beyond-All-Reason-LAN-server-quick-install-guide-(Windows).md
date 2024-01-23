@@ -1,0 +1,38 @@
+**_Warning: this install procedure downloads a lot of data using your Internet connection (about 1,1 GB for the game itself, and 15 GB for the maps)._**
+
+# Step 1: Install Perl for Windows
+
+* Download and install Strawberry Perl `System installer version` from https://strawberryperl.com
+
+# Step 2: Install the AnyEvent Perl module
+
+* Launch Windows command prompt (`Start button` > `Windows System` > `Command prompt`)
+* Enter `cpanm -n AnyEvent`
+
+# Step 3: Install SPADS for Beyond All Reason LAN server
+
+* Create the installation folder (for example: `C:\spads` )
+* Download into this folder the installation package `spadsInstaller.tar` from http://planetspads.free.fr/spads/installer/
+* In Windows command prompt, extract the installation package and launch the installer:
+
+  ```
+  cd C:\spads
+  tar xf spadsInstaller.tar
+  perl spadsInstaller.pl --auto BarLanServer
+  ```
+
+
+  Note 1: You may have to relaunch the installer after it self-updated.
+
+  Note 2: Installation may take a long time, depending on your Internet connection speed.
+
+
+# Step 4: Launch SPADS:
+
+* From SPADS installation directory (in Windows command prompt), launch SPADS as follows:
+
+  ```
+  perl spads.pl etc\spads.conf
+  ```
+
+  Note: The first run may take a long time, as all archive files downloaded previously are scanned to cache metadata and checksums.
