@@ -22,20 +22,20 @@
 
 # Step 2: Install SPADS for Beyond All Reason LAN server
 
-* Create the installation folder (for example: `$HOME/spads` )
+* Create the installation folder (for example: `$HOME/spads` ):
 
   ```
   mkdir $HOME/spads
   ```
 
-* Extract into this folder the installation package from `http://planetspads.free.fr/spads/installer/spadsInstaller.tar`
+* Extract the installation package from `http://planetspads.free.fr/spads/installer/spadsInstaller.tar` into this folder:
 
   ```
   cd $HOME/spads
   wget http://planetspads.free.fr/spads/installer/spadsInstaller.tar -qO - | tar x
   ```
 
-* Launch the installer in automatic mode for Beyond All Reason LAN server
+* Launch the installer in automatic mode for Beyond All Reason LAN server:
 
   ```
   perl spadsInstaller.pl --auto BarLanServer
