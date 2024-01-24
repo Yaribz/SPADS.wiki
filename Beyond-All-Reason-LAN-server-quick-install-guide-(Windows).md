@@ -35,4 +35,6 @@ This quick install guide explains how to install a fully operational dedicated L
   perl spads.pl etc\spads.conf
   ```
 
-  Note: The first run may take a long time, as all archive files downloaded previously are scanned to cache metadata and checksums.
+  Note 1: The first run may take a long time, as all archive files downloaded previously are scanned to cache metadata and checksums.
+
+  Note 2: On first run, a `Windows Security Alert` popup window may appear saying that "Windows Defender Firewall has blocked some features of this app". You need to have both boxes (`Private networks` _and_ `Public networks`) checked and click on `Allow access` to allow SPADS to download resources and communicate with clients.
