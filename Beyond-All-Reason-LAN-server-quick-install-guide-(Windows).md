@@ -11,7 +11,7 @@ This quick install guide explains how to install a fully operational dedicated L
 # Step 2: Install SPADS for Beyond All Reason LAN server
 
 * Create the installation folder (for example: `C:\spads` )
-* Download into this folder the installation package `spadsInstaller.tar` from http://planetspads.free.fr/spads/installer/
+* Into this folder, download the installation package `spadsInstaller.tar` from http://planetspads.free.fr/spads/installer/
 * In Windows command prompt, extract the installation package and launch the installer in automatic mode:
 
   ```
