@@ -2,16 +2,13 @@ This quick install guide explains how to install a fully operational dedicated L
 
 **_Warning: this install procedure downloads a lot of data using your Internet connection (about 1,1 GB for the game itself, and 15 GB for the maps)_**
 
-# Step 1: Install Perl for Windows
+# Step 1: Install Perl for Windows + AnyEvent module
 
 * Download and install Strawberry Perl `System installer version` from https://strawberryperl.com
-
-# Step 2: Install the AnyEvent Perl module
-
 * Launch Windows command prompt (`Start button`>`Windows System`>`Command prompt`)
 * Enter `cpanm -n AnyEvent`
 
-# Step 3: Install SPADS for Beyond All Reason LAN server
+# Step 2: Install SPADS for Beyond All Reason LAN server
 
 * Create the installation folder (for example: `C:\spads` )
 * Download into this folder the installation package `spadsInstaller.tar` from http://planetspads.free.fr/spads/installer/
@@ -27,7 +24,7 @@ This quick install guide explains how to install a fully operational dedicated L
 
   **Note 2:** Installation may take a long time, depending on your Internet connection speed.
 
-# Step 4: Launch SPADS
+# Step 3: Launch SPADS
 
 * From SPADS installation directory (in Windows command prompt), launch SPADS as follows:
 
