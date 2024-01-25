@@ -8,7 +8,7 @@ This quick install guide explains how to install a fully operational dedicated L
 
 # Step 2: Install the AnyEvent Perl module
 
-* Launch Windows command prompt (`Start button` > `Windows System` > `Command prompt`)
+* Launch Windows command prompt (`Start button`>`Windows System`>`Command prompt`)
 * Enter `cpanm -n AnyEvent`
 
 # Step 3: Install SPADS for Beyond All Reason LAN server
