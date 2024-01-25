@@ -16,7 +16,7 @@ This quick install guide explains how to install a fully operational dedicated L
 
   ```
   cd C:\spads
-  tar xf spadsInstaller.tar
+  tar xf spadsInstaller.tar && del spadsInstaller.tar
   perl spadsInstaller.pl --auto BarLanServer
   ```
 
