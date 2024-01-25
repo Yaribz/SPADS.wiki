@@ -5,20 +5,20 @@ This quick install guide explains how to install a fully operational dedicated L
 # Step 1: Install Perl for Windows + AnyEvent module
 
 * Download and install Strawberry Perl `System installer version` from https://strawberryperl.com
-* Launch Windows command prompt (`Start button`>`Windows System`>`Command prompt`)
-* Enter `cpanm -n AnyEvent`
+* Open Windows Command Prompt: `Start button > Windows System > Command Prompt`
+* Enter following command in Windows Command Prompt:
+
+      cpanm -n AnyEvent
 
 # Step 2: Install SPADS for Beyond All Reason LAN server
 
 * Create the installation folder (for example: `C:\spads` )
 * Download the installation package `spadsInstaller.tar` from http://planetspads.free.fr/spads/installer/ into this folder
-* In Windows command prompt, extract the installation package and launch the installer in automatic mode:
+* In Windows Command Prompt, extract the installation package and launch the installer in automatic mode:
 
-  ```
-  cd C:\spads
-  tar xf spadsInstaller.tar && del spadsInstaller.tar
-  perl spadsInstaller.pl --auto BarLanServer
-  ```
+      cd C:\spads
+      tar xf spadsInstaller.tar && del spadsInstaller.tar
+      perl spadsInstaller.pl --auto BarLanServer
 
   **Note 1:** You may have to relaunch the installer after it self-updated.
 
@@ -26,11 +26,9 @@ This quick install guide explains how to install a fully operational dedicated L
 
 # Step 3: Launch SPADS
 
-* From SPADS installation directory (in Windows command prompt), launch SPADS as follows:
+* From SPADS installation directory (in Windows Command Prompt), launch SPADS as follows:
 
-  ```
-  perl spads.pl etc\spads.conf
-  ```
+      perl spads.pl etc\spads.conf
 
   **Note 1:** The first run may take a long time, as all archive files downloaded previously are scanned to cache metadata and checksums.
 
