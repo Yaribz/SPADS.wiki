@@ -37,6 +37,6 @@ This quick install guide explains how to install a fully operational dedicated L
 
   **Note 1:** The first run may take a long time, as all archive files downloaded previously are scanned to cache metadata and checksums.
 
-  **Note 2:** On first run, a `Windows Security Alert` popup window may appear saying that "Windows Defender Firewall has blocked some features of this app". You need to have both boxes (`Private networks` _and_ `Public networks`) checked and click on `Allow access` to allow SPADS to download resources and communicate with lobby clients.
+  **Note 2:** On first run, a `Windows Security Alert` popup window may appear saying that "Windows Defender Firewall has blocked some features of this app". You need to have both boxes (`Private networks` _and_ `Public networks`) checked and click on `Allow access` to allow SPADS to download resources and to allow the LAN server to communicate with lobby clients.
 
   **Note 3:** The first time a game is started on the local server, the same `Windows Security Alert` popup window may appear again, this time concerning the game server binary file (`spring-dedicated.exe`). Once again, you need to have both boxes (`Private networks` _and_ `Public networks`) checked and click on `Allow access` to allow the game server to communicate with game clients.
