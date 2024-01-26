@@ -32,7 +32,7 @@ This quick install guide explains how to install a fully operational dedicated L
 
       perl spadsInstaller.pl --auto BarLanServer
 
-  Note: Installation may take a long time, depending on your Internet connection speed.
+  **Note:** Installation may take a long time, depending on your Internet connection speed.
 
 # Step 3: Launch SPADS
 
@@ -40,4 +40,4 @@ This quick install guide explains how to install a fully operational dedicated L
 
       perl spads.pl etc/spads.conf
 
-  Note: The first run may take a long time, as all archive files downloaded previously are scanned to cache metadata and checksums.
+  **Note:** The first run may take a long time, as all archive files downloaded previously are scanned to cache metadata and checksums.
