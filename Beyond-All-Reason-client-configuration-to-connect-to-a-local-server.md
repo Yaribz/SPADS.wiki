@@ -8,7 +8,7 @@ This guide explains how to configure the Beyond All Reason client "Chobby" to co
 
 * The File Explorer window that just opened shows the install directory of the launcher (usually `C:\Users\<user>\AppData\Local\Programs\Beyond-All-Reason\data` on Windows)
 
-* In this directory, create a new `Text Document` file named `devmode.txt`. If you are using File Explorer to create the file, you don't need to specify the `.txt` extension as Windows will add it by itself, you just need to enter `devmode` when creating the file.
+* In this directory, create a new `Text Document` file named `devmode.txt`. When using File Explorer to create the file, you don't need to specify the `.txt` extension as Windows will add it by itself, you just need to enter `devmode` when creating the file.
 
 # Step 2: Configure the Beyond All Reason client (Chobby)
 
