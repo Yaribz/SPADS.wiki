@@ -20,7 +20,7 @@ This guide explains how to configure the Beyond All Reason client "Chobby" to co
 
 * In the `Server Address` field, enter the IP address of your LAN server
 
-# Step 3: Connect to your LAN host
+# Step 3: Connect to your LAN server
 
 * In the menu on the left, click on the `Multiplayer & Coop` button, then on the `Battle List` button
 
