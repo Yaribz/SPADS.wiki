@@ -16,7 +16,7 @@ This quick install guide explains how to install a fully operational dedicated L
 
   If your Linux distribution doesn't provide precompiled packages for these Perl modules, you can still install them using the standard `cpan` Perl utility:
 
-      cpan FFI::Platypus IO::Socket::SSL DBD::SQLite AnyEvent
+      sudo cpan FFI::Platypus IO::Socket::SSL DBD::SQLite AnyEvent
 
 # Step 2: Install SPADS for Beyond All Reason LAN server
 
