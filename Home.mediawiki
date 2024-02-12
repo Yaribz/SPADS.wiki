@@ -18,7 +18,7 @@
 == Beyond All Reason specific ==
 *[https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-LAN-server-quick-install-guide-(Windows) Beyond All Reason LAN server quick install guide (Windows)]
 *[https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-LAN-server-quick-install-guide-(Linux) Beyond All Reason LAN server quick install guide (Linux)]
-*[https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-client-configuration-to-connect-to-a-local-server Beyond All Reason client configuration to connect to a local server]
+*[https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-client-configuration-to-connect-to-a-LAN-server Beyond All Reason client configuration to connect to a LAN server]
 
 == Development ==
 *[https://github.com/Yaribz/SPADS Source code]
