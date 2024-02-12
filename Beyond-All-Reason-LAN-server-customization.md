@@ -52,6 +52,8 @@ If you want to access privileged server commands using your normal lobby usernam
 
 * In the lobby client chat window opened in step `1.3`, enter command `!reloadConf` to reload SPADS configuration and apply changes
 
+* From now on, the administrator account requires SPADS authentication to access privileged commands. This means you need to authenticated yourself by sending the command `!auth MyPassword` (replace `MyPasswword` with your actual password chosen in step `1.3` using the `!chpasswd` command).
+
 # Step 2: Customize battle room name
 
 * The default battle room name is `SPADS (default settings)`. This can be changed by modifying the hosting setting `battleName` which is declared in the `hostingPresets.conf` configuration file (located in the `etc` sub-directory of SPADS installation directory).
