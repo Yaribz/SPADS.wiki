@@ -2,6 +2,8 @@ This quick install guide explains how to install a fully operational dedicated L
 
 **_Warning: this install procedure downloads a lot of data using your Internet connection (about 1,1 GB for the game itself, and 15 GB for the maps)_**
 
+[Walkthrough video](https://youtu.be/H6jrK0WoO4U)
+
 # Step 1: Install required Perl modules
 
 * Install following Perl modules: `FFI::Platypus`, `IO::Socket::SSL`, `DBD::SQLite` and `AnyEvent`
