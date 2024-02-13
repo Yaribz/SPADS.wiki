@@ -2,6 +2,8 @@ This guide explains how to configure the Beyond All Reason client "Chobby" to co
 
 **Note:** Another way to connect to a LAN server is to use an alternate lobby client, such as [SkyLobby](https://github.com/skynet-gh/skylobby/releases/latest) (`skylobby-windows.msi` asset for Windows).
 
+[Walkthrough video](https://youtu.be/ES1I6HtsB0w)
+
 # Step 1: Enable "dev" mode for the Beyond All Reason client (Chobby)
 
 * Start the Beyond All Reason launcher
