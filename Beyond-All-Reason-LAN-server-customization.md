@@ -34,7 +34,7 @@ If you want to access privileged server commands using your normal lobby usernam
 * Click on the battle room corresponding to your LAN server (named `SPADS (default settings)` by default)
 * In the battle room window that just opened, a section named `Spectators` should be visible in the bottom right corner. Click on the spectator user corresponding to your dedicated server (named `SPADS` by default), then on `Message` to send a chat message to your dedicated server.
 * At the bottom of the chat message window that opened on the right, enter command `!chpasswd MyUserName MyPassword` (replace `MyUserName` with your actual username, and `MyPassword` with your actual desired password)
-* SPADS should confirm the password has been correctly set. At this stage, the SPADS password is configured for your account but this has no effect yet because SPADS authentication is not enabled yet (see next step)
+* SPADS should confirm the password has been correctly set. At this stage, the SPADS password is configured for your account but this has no effect yet because SPADS authentication is not required for this account yet (see next step)
 
 ## 1.4) Enable SPADS authentication for administrator account
 
