@@ -31,8 +31,7 @@ If you want to access privileged server commands using your normal lobby usernam
 * Start the Beyond All Reason launcher
 * Launch the Beyond All Reason client by clicking on `Start` in the launcher window
 * Click on the `Login` button in the top right corner
-* In the `Username` field of the window that just opened, replace `admin` with your desired username (as configured in step `1.2`)
-* Click on `Login`
+* In the `Username` field of the window that just opened, replace `admin` with your desired username (as configured in step `1.2`) and click on `Login`
 * In the menu on the left, click on the `Multiplayer & Coop` button, then on the `Battle List` button
 * Click on the battle room corresponding to your LAN server (named `SPADS (default settings)` by default)
 * In the battle room window that just opened, a section named `Spectators` should be visible in the bottom right corner. Click on the spectator user corresponding to your dedicated server (named `SPADS` by default), then on `Message` to send a chat message to your dedicated server.
