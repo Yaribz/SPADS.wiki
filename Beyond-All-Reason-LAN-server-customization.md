@@ -58,7 +58,7 @@ If you want to access privileged server commands using your normal lobby usernam
 
 * The default battle room name is `SPADS (default settings)`. This can be changed by modifying the hosting setting `battleName` which is declared in the `hostingPresets.conf` configuration file (located in the `etc` sub-directory of SPADS installation directory).
 
-* By default, the username used by the dedicated server to host games is `SPADS`. This can also be changed by editing the global setting `lobbyLogin` which is declared in the `spads.conf` configuration file. This setting requires a restart to be taken into account (you can use the `!restart` command for that).
+* By default, the username used by the dedicated server to host games is `SPADS`. This can also be changed by editing the global setting `lobbyLogin` which is declared in the `spads.conf` configuration file. This setting requires a restart of SPADS to be taken into account (you can use the `!restart` command for that).
 
 # Step 3: Configure port forwarding (optional)
 
