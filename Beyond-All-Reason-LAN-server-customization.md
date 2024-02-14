@@ -8,8 +8,7 @@ After an automatic installation of the dedicated LAN server for Beyond All Reaso
 
 If your SPADS instance for dedicated LAN server is running, you need to stop it first. It is recommended to stop it cleanly by using the `!quit` command from a lobby client (it is assumed that the lobby client was configured to connect to the LAN server by following [this documentation](https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-client-configuration-to-connect-to-a-LAN-server)):
 
-* Start the Beyond All Reason launcher
-* Launch the Beyond All Reason client by clicking on `Start` in the launcher window
+* Start the Beyond All Reason launcher then click on `Start`
 * Click on the `Login` button in the top right corner
 * In the `Username` field of the window that just opened, replace your previous username by `admin` and click on `Login`
 * In the menu on the left, click on the `Multiplayer & Coop` button, then on the `Battle List` button
@@ -28,8 +27,7 @@ If you want to access privileged server commands using your normal lobby usernam
 ## 1.3) Configure SPADS password for administrator account
 
 * Start SPADS (from SPADS installation directory, enter `perl spads.pl etc/spads.conf`)
-* Start the Beyond All Reason launcher
-* Launch the Beyond All Reason client by clicking on `Start` in the launcher window
+* Start the Beyond All Reason launcher then click on `Start`
 * Click on the `Login` button in the top right corner
 * In the `Username` field of the window that just opened, replace `admin` with your desired username (as configured in step `1.2`) and click on `Login`
 * In the menu on the left, click on the `Multiplayer & Coop` button, then on the `Battle List` button
