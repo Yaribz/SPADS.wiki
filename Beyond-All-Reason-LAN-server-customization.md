@@ -38,7 +38,7 @@ If you want to access privileged server commands using your normal lobby usernam
 
 ## 1.4) Enable SPADS authentication for administrator account
 
-* Edit the `users.conf` configuration file located in the `etc` sub-directory of SPADS installation directory. In this file, the following line must be updated by inserting `2` just before the pipe character `|` (`MyUserName` is your actual administrator account) :
+* Edit the `users.conf` configuration file located in the `etc` sub-directory of SPADS installation directory. In this file, the following line must be updated by inserting `2` just before the pipe character `|` (`MyUserName` should be your actual administrator account) :
 
       :MyUserName:::::|140
 
