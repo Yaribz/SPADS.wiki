@@ -16,7 +16,7 @@ If your SPADS instance for dedicated LAN server is running, you need to stop it 
 * In the battle room window that just opened, a section named `Spectators` should be visible in the bottom right corner. Click on the spectator user corresponding to your dedicated server (named `SPADS` by default), then on `Message` to send a chat message to your dedicated server.
 * At the bottom of the chat message window that opened on the right, enter command `!quit`
 * After a few seconds, the dedicated server should quit and your client should be disconnected
-* Click on `Exit` to quit the lobby client
+* Click on `Exit` in the bottom left corner to quit the lobby client
 
 ## 1.2) Customize administrator account name
 
