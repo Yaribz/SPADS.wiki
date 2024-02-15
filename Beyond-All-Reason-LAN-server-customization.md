@@ -20,7 +20,7 @@ If your SPADS instance for dedicated LAN server is running, you need to stop it 
 
 ## 1.2) Customize administrator account name
 
-If you want to access privileged server commands using your normal lobby username, you can change the administrator account to match your username by editing the `users.conf` configuration file located in the `etc` sub-directory of SPADS installation directory. In this file, the following line must be updated by replacing `admin` with your actual desired lobby username (case sensitive):
+If you want to access privileged server commands using your normal lobby username instead of `admin`, you can change the administrator account to match your username by editing the `users.conf` configuration file located in the `etc` sub-directory of SPADS installation directory. In this file, the following line must be updated by replacing `admin` with your actual desired lobby username (case sensitive):
 
     :admin:::::|140
 
