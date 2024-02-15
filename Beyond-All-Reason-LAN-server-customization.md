@@ -1,5 +1,7 @@
 This guide explains how to perform basic customization of a dedicated LAN server for Beyond All Reason. It assumes that the server was installed by following the Beyond All Reason LAN server quick install guide for [Windows](https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-LAN-server-quick-install-guide-(Windows)) or [Linux](https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-LAN-server-quick-install-guide-(Linux)).
 
+[Walkthrough video](https://youtu.be/s_23w6r5qwM)
+
 # Step 1: Secure administrator account
 
 After an automatic installation of the dedicated LAN server for Beyond All Reason, the default SPADS administrator account is named `admin`. As the lobby server is running in LAN mode, there is no lobby account management and lobby passwords aren't checked. This means anyone can use a lobby client to connect to the LAN server as `admin` user and call privileged SPADS commands (kicking/banning players, stopping/restarting the server etc.). While this can be ok for an offline LAN environment where every user is trusted, depending on your precise use case you might want to secure the administrator account as follows.
