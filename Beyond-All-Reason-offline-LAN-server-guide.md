@@ -119,7 +119,7 @@ In this step, we use the packages generated in previous step to install/update B
    * click on the `Open Install Directory` button (this will automatically open the `data` subdirectory of your Beyond All Reason install directory, which will be used in step 2)
    * close the Beyond All Reason launcher
 
-2) Copy the content of the `data` and `data-windows` directories into the `data` subdirectory of your Beyond All Reason install directory, overwriting files if needed
+2) Copy the content of the `data` and `data-windows` directories of the offline packages into the `data` subdirectory of your Beyond All Reason install directory, overwriting files if needed
 
 ### For Linux systems
 
@@ -135,7 +135,7 @@ In this step, we use the packages generated in previous step to install/update B
    * click on the `Open Install Directory` button (this will automatically open the Beyond All Reason data directory)
    * close the Beyond All Reason launcher
 
-2) Copy the content of the `data` and `data-linux` directories into the Beyond All Reason data directory, overwriting files if needed
+2) Copy the content of the `data` and `data-linux` directories of the offline packages into the Beyond All Reason data directory, overwriting files if needed
 
 ## 4.2) Configuration of Beyond All Reason client (Chobby):
 
