@@ -147,3 +147,15 @@ In this step, we use the packages generated in previous step to install/update B
 * In the window that just opened, ensure the `Login` tab is selected
 * Type the desired user name for local play in the `Username` field, then click on the `Login` button (you can leave the `Password` field empty as it is ignored by the LAN server)
 * In the left menu, click on the `Multiplayer & Coop` button then on the `Battle list` button
+
+# How to revert offline configuration of a Beyond All Reason installation
+
+Note: this part should only be executed to reconfigure a Beyond All Reason installation in order to play online on official lobby server, when step 4.2 was performed previously to play offline.
+
+* Start the Beyond All Reason launcher, enable the `Update` checkbox and select the `Alpha` config in the top right dropdown menu
+* Click on the `Update` button to trigger online update
+* Once update is over, click on the `Start` button
+* In the right menu, click on the `Settings` tab then on the `Lobby` subtab
+* In the `Server Address` combobox, select the current official online Beyond All Reason server `server4.beyondallreason.info`
+* Click on the `Login` button in the top right corner
+* Ensure your online user name and password are configured in the `Login` tab of the window that just opened, then click on the `Login` button
