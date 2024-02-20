@@ -33,13 +33,13 @@ The `spads.conf` file contains the settings which must be modified to disable au
 
 SPADS can be configured either to auto-update the game engine as new versions are published online, or to stick to a specific game engine version. This is configured by the `autoManagedSpringVersion` setting. When SPADS is installed using the Beyond All Reason LAN server template, the default value for this setting is `[RECOIL]bar`. This means the `Recoil` engine is used and automatically updated to match the version used on official `BAR` (Beyond All Reason) lobby. You need to change this setting to stop engine auto-updates and force SPADS to stick to the version identified in step 1 (`105.1.1-2240-gd01542d` in our example). To do so, in `spads.conf` file replace following line:
 
-      autoManagedSpringVersion:[RECOIL]bar
+    autoManagedSpringVersion:[RECOIL]bar
 
 with:
 
-      # engine auto-update disabled for offline play
-      # autoManagedSpringVersion:[RECOIL]bar
-      autoManagedSpringVersion:[RECOIL]105.1.1-2240-gd01542d
+    # engine auto-update disabled for offline play
+    # autoManagedSpringVersion:[RECOIL]bar
+    autoManagedSpringVersion:[RECOIL]105.1.1-2240-gd01542d
 
 (replace `105.1.1-2240-gd01542d` with the engine version identified in step 1)
 
@@ -47,13 +47,13 @@ with:
 
 Auto-update of Beyond All Reason (including maps) is managed by a SPADS plugin named `BarAutoUpdate`. When SPADS is installed using the Beyond All Reason LAN server template, this plugin is automatically installed and enabled. This plugin must be removed from the SPADS auto-load plugin list as follows. In `spads.conf` file, replace following line:
 
-      autoLoadPlugins:LanServer;BarChobby;BarAutoUpdate
+    autoLoadPlugins:LanServer;BarChobby;BarAutoUpdate
 
 with:
 
-      # BarAutoUpdate plugin removed for offline play
-      # autoLoadPlugins:LanServer;BarChobby;BarAutoUpdate
-      autoLoadPlugins:LanServer;BarChobby
+    # BarAutoUpdate plugin removed for offline play
+    # autoLoadPlugins:LanServer;BarChobby;BarAutoUpdate
+    autoLoadPlugins:LanServer;BarChobby
 
 ## 2.3) Optional: disable SPADS auto-updates
 
@@ -61,13 +61,13 @@ By default, SPADS also tries to auto-update itself on startup and at regular int
 
 To disable SPADS auto-updates, in `spads.conf` file, replace following line:
 
-      autoUpdateRelease:unstable
+    autoUpdateRelease:unstable
 
 with:
 
-      # SPADS auto-update disabled while server is offline to avoid warnings
-      # autoUpdateRelease:unstable
-      autoUpdateRelease:
+    # SPADS auto-update disabled while server is offline to avoid warnings
+    # autoUpdateRelease:unstable
+    autoUpdateRelease:
 
 ## 2.4) Start SPADS
 
