@@ -142,15 +142,17 @@ In this step, we use the packages generated in previous step to install/update B
 * Start the Beyond All Reason launcher, ensure the `Update` checkbox is unchecked and the `Custom` config is selected in the top right dropdown menu before clicking on `Start`
 * If the `Register` window opens automatically: click on `Cancel`
 * In the right menu, click on the `Settings` tab then on the `Developer` subtab
-* In the `Server Address` field, replace the default value with the IP address of the LAN server
+* In the `Server Address` text field, replace the default value with the IP address of the LAN server
 * Click on the `Login` button in the top right corner
 * In the window that just opened, ensure the `Login` tab is selected
-* Type the desired user name for local play in the `Username` field, then click on the `Login` button (you can leave the `Password` field empty as it is ignored by the LAN server)
+* Type the desired user name for local play in the `Username` text field, then click on the `Login` button (you can leave the `Password` text field empty as it is ignored by the LAN server)
 * In the left menu, click on the `Multiplayer & Coop` button then on the `Battle list` button
 
-# How to revert offline configuration of a Beyond All Reason installation
+# How to switch the Beyond All Reason client between offline and online modes
 
-Note: this part should only be executed to reconfigure a Beyond All Reason installation in order to play online on official lobby server, when step 4.2 was performed previously to play offline.
+This section describes how to switch between offline and online modes on a Beyond All Reason client once step 4 has been performed.
+
+## Switching from offline to online mode
 
 * Start the Beyond All Reason launcher, enable the `Update` checkbox and select the `Alpha` config in the top right dropdown menu
 * Click on the `Update` button to trigger online update
@@ -159,3 +161,16 @@ Note: this part should only be executed to reconfigure a Beyond All Reason insta
 * In the `Server Address` combobox, select the current official online Beyond All Reason server `server4.beyondallreason.info`
 * Click on the `Login` button in the top right corner
 * Ensure your online user name and password are configured in the `Login` tab of the window that just opened, then click on the `Login` button
+
+## Switching from online to offline mode
+
+* Start the Beyond All Reason launcher, uncheck the `Update` checkbox and click on the `Open Install Directory` button
+* Close the launcher
+* In the window that opened (in Beyond All Reason data directory):
+  * Delete file `config.json`
+  * Make a copy of file `config-custom.json` and rename this copy to `config.json`
+* Start the Beyond All Reason launcher and select the `Custom` config in the top right dropdown menu before clicking on `Start`
+* In the right menu, click on the `Settings` tab then on the `Developer` subtab
+* In the `Server Address` text field, replace the default value with the IP address of the LAN server
+* Click on the `Login` button in the top right corner
+* Type the desired user name for local play in the `Username` text field, then click on the `Login` button (you can leave the `Password` text field empty as it is ignored by the LAN server)
