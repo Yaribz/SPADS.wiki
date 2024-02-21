@@ -28,6 +28,8 @@ If you want to access privileged server commands using your normal lobby usernam
 
 ## 1.3) Configure SPADS password for administrator account
 
+**Note:** Steps 1.3 and 1.4 are only needed if you don't trust the clients connecting to your LAN server and want to protect the administrator account with a password.
+
 * Start SPADS (from SPADS installation directory, enter `perl spads.pl etc/spads.conf`)
 * Start the Beyond All Reason launcher then click on `Start`
 * Click on the `Login` button in the top right corner
