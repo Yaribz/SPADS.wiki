@@ -43,7 +43,7 @@ with:
 
 (replace `105.1.1-2240-gd01542d` with the engine version identified in step 1)
 
-## 2.2) Disable game and maps auto-updates
+## 2.3) Disable game and maps auto-updates
 
 Auto-update of Beyond All Reason (including maps) is managed by a SPADS plugin named `BarAutoUpdate`. When SPADS is installed using the Beyond All Reason LAN server template, this plugin is automatically installed and enabled. This plugin must be removed from the SPADS auto-load plugin list as follows. In `spads.conf` file, replace following line:
 
@@ -55,7 +55,7 @@ with:
     # autoLoadPlugins:LanServer;BarChobby;BarAutoUpdate
     autoLoadPlugins:LanServer;BarChobby
 
-## 2.3) Optional: disable SPADS auto-updates
+## 2.4) Optional: disable SPADS auto-updates
 
 By default, SPADS also tries to auto-update itself on startup and at regular intervals, which will fail when running offline. This is not really problematic, the only downside is that SPADS will print warnings and raise alerts when it can't contact the update server. Disabling SPADS auto-updates is optional and should only be performed if you want to avoid these messages.
 
@@ -69,7 +69,7 @@ with:
     # autoUpdateRelease:unstable
     autoUpdateRelease:
 
-## 2.4) Start SPADS
+## 2.5) Start SPADS
 
 Repeat Step 1 (except the last action consisting in stopping SPADS), to ensure SPADS works correctly with new configuration and to check the versions of the game components used by SPADS are exactly those previously identified.
 
