@@ -8,14 +8,14 @@ This document explains how to deal with this issue by preparing offline install/
 
 * Start SPADS if it isn't already running (from SPADS installation directory, enter `perl spads.pl etc/spads.conf`)
 
-* Connect to the LAN server using Beyond All Reason client (cf [Beyond All Reason client configuration to connect to a LAN server](https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-client-configuration-to-connect-to-a-LAN-server)), click on `Multiplayer & Coop` then `BattleList`
+* Check SPADS output (either directly in the console used to start it, or in main log file `spads.log` located in the `var/log` subdirectory of SPADS installation directory) and find the last line matching `NOTICE   - [SPADS] Hosting game ... using engine version ...`, for example:
 
-* Place the mouse cursor over the LAN server battle room and note the values of the `engineVersion` and `gameName` fields in the popup window
+      NOTICE   - [SPADS] Hosting game "Beyond All Reason test-25226-e436036" using engine version "105.1.1-2240-gd01542d BAR105"
 
-  In the remaining of this guide, following values values will be used as examples:
+  This log line provides the game and engine versions currently used by SPADS. The second part of the engine version field (`BAR105` in this example) is the engine branch, it must be ignored. In the remaining of this guide, following values will be used as examples:
 
-      engineVersion = 105.1.1-2240-gd01542d
-      gameName = Beyond All Reason test-25226-e436036
+  * game version: `Beyond All Reason test-25226-e436036`
+  * engine version: `105.1.1-2240-gd01542d`
 
 * Stop SPADS by sending the `!quit` command to the LAN server using an account with privileged access (you may have to authenticate yourself first, using the `!auth` command, cf the [Beyond All Reason LAN server customization](https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-LAN-server-customization) guide)
 
