@@ -71,7 +71,7 @@ with:
 
 ## 2.5) Start SPADS
 
-Repeat Step 1 (except the last action consisting in stopping SPADS), to ensure SPADS works correctly with new configuration and to check the versions of the game components used by SPADS are exactly those previously identified.
+Save changes in `spads.conf` file and repeat Step 1 (except the last action consisting in stopping SPADS), to ensure SPADS works correctly with new configuration and to check the versions of the game components used by SPADS are exactly those previously identified.
 
 # Step 3: Generate Beyond All Reason offline install/update packages
 
