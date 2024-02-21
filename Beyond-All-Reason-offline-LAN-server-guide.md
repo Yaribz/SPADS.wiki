@@ -2,7 +2,7 @@ This guide explains how to play Beyond All Reason in multiplayer offline mode, u
 
 By default, the LAN server automatically auto-updates all its components (game, engine, maps...) to match the versions used online on official Beyond All Reason lobby server. This works well when the LAN server and the clients are connected to Internet, as the versions of all the components will always match thanks to the auto-update systems. However, if the server or the clients stay offline for some time, all sorts of version mismatches may happen regarding game, engine and maps: server versions may become newer than the clients ones and vice versa. In such cases, when versions are inconsistent between the server and the clients, it's not possible for the clients to play on the LAN server: various problems may appear, such as invalid game version messages, auto-download errors, unavailable maps, or even battle lobby not appearing in the list.
 
-This document explains how to deal with this issue by preparing offline install/update packages for Beyond All Reason clients, containing the exact versions of the components used by the LAN server. This procedure is also useful for LAN parties with slow Internet connection, as it saves download time (data will be fetched directly from the LAN during clients install/update). Steps 1 to 3 explain how to generate offline install/update packages (step 3 requires an Internet connection), while step 4 explains how to use these packages to install/update Beyond All Reason clients for offline play. Offline configuration of Beyond All Reason clients is made in a non-invasive way, just by adding a new configuration template `Custom` to the existing ones. Once installed, one can switch between the offline and online modes easily as described in the last section of this document.
+This document explains how to deal with this issue by preparing offline install/update packages for Beyond All Reason clients, containing the exact versions of the components used by the LAN server. This procedure is also useful for LAN parties with slow Internet connection, as it saves download time (data will be fetched directly from the LAN during clients install/update). Steps 1 to 3 explain how to generate offline install/update packages (step 3 requires an Internet connection), while step 4 explains how to use these packages to install/update Beyond All Reason clients for offline play. Offline configuration of Beyond All Reason clients is made in a non-invasive way, just by adding a new configuration template `Custom` to the existing ones. Once installed, one can switch between the offline and online configurations easily as described in the last section of this document.
 
 # Step 1: Identify the game and engine versions currently used by SPADS
 
@@ -146,11 +146,11 @@ In this step, we use the packages generated in previous step to install/update B
 * Type the desired user name for local play in the `Username` text field, then click on the `Login` button (you can leave the `Password` text field empty as it is ignored by the LAN server)
 * In the left menu, click on the `Multiplayer & Coop` button then on the `Battle list` button
 
-# How to switch the Beyond All Reason client between offline and online modes
+# How to switch the Beyond All Reason client between offline and online configurations
 
-This section describes how to switch between offline and online modes on a Beyond All Reason client once step 4 has been performed.
+This section describes how to switch between offline and online configurations on a Beyond All Reason client once step 4 has been performed.
 
-## Switching from offline to online mode
+## Switching from offline to online configuration
 
 * Start the Beyond All Reason launcher, enable the `Update` checkbox and select the `Alpha` config in the top right dropdown menu
 * Click on the `Update` button to trigger online update
@@ -160,7 +160,7 @@ This section describes how to switch between offline and online modes on a Beyon
 * Click on the `Login` button in the top right corner
 * Ensure your online user name and password are configured in the `Login` tab of the window that just opened, then click on the `Login` button
 
-## Switching from online to offline mode
+## Switching from online to offline configuration
 
 * Start the Beyond All Reason launcher, uncheck the `Update` checkbox and click on the `Open Install Directory` button
 * Close the launcher
