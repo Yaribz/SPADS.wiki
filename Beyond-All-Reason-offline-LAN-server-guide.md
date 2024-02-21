@@ -77,9 +77,7 @@ Save changes in `spads.conf` file and repeat Step 1 (except the last action cons
 
 In this step, the `getOfflineBarPackages` tool will be used to generate Beyond All Reason offline install/update packages from official online resources. An Internet connection is required.
 
-* Download the `getOfflineBarPackages` tool for Windows ([getOfflineBarPackages.exe](https://github.com/Yaribz/getOfflineBarPackages/releases/latest/download/getOfflineBarPackages.exe)) or Linux ([getOfflineBarPackages.pl](https://github.com/Yaribz/getOfflineBarPackages/releases/latest/download/getOfflineBarPackages.pl))
-
-* Place `getOfflineBarPackages` in the location where you want to generate the Beyond All Reason offline packages (space required: 2 GB for base game contents and 16 GB for maps).
+* Download the `getOfflineBarPackages` tool for Windows ([getOfflineBarPackages.exe](https://github.com/Yaribz/getOfflineBarPackages/releases/latest/download/getOfflineBarPackages.exe)) or Linux ([getOfflineBarPackages.pl](https://github.com/Yaribz/getOfflineBarPackages/releases/latest/download/getOfflineBarPackages.pl)) in the location where you want to generate the Beyond All Reason offline packages (space required: 2 GB for base game contents and 16 GB for maps)
 
 * Choose a way to import Beyond All Reason maps in offline packages:
 
