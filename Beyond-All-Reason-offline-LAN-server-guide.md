@@ -97,7 +97,7 @@ In this step, the `getOfflineBarPackages` tool will be used to generate Beyond A
 
 * Optional: copy maps from LAN server into offline install/update packages
 
-  If you added the `-m` command line option in the commands above when running `getOfflineBarPackages`, all maps have already been downloaded and included automatically in `getOfflineBarPackages` output directory. If you didn't, you need to copy them manually from the LAN server (subdirectory `var/spring/data/maps` of SPADS installation directory) into the offline Beyond All Reason install/update packages (subdirectory `data/maps` of `getOfflineBarPackages` output directory). You can also choose to manually manage maps yourself later by placing them directly in the `maps` subdirector of the Beyond All Reason data directory on the client systems.
+  If you added the `-m` command line option in the commands above when running `getOfflineBarPackages`, all maps have already been downloaded and included automatically in `getOfflineBarPackages` output directory. If you didn't, you need to copy them manually from the LAN server (subdirectory `var/spring/data/maps` of SPADS installation directory) into the offline Beyond All Reason install/update packages (subdirectory `data/maps` of `getOfflineBarPackages` output directory). You can also choose to manually manage maps yourself later by placing them directly in the `maps` subdirectory of the Beyond All Reason data directory on the client systems.
 
 # Step 4: Deploy Beyond All Reason offline install/update packages to the clients
 
