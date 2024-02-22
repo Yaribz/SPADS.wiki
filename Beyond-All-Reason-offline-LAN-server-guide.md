@@ -4,6 +4,8 @@ By default, the LAN server automatically auto-updates all its components (game, 
 
 This document explains how to deal with this issue by preparing offline install/update packages for Beyond All Reason clients, containing the exact versions of the components used by the LAN server. This procedure is also useful for LAN parties with slow Internet connection, as it saves download time (data will be fetched directly from the LAN during clients install/update). Steps 1 to 3 explain how to generate offline install/update packages (step 3 requires an Internet connection), while step 4 explains how to use these packages to install/update Beyond All Reason clients for offline play. Offline configuration of Beyond All Reason clients is made in a non-invasive way, just by adding a new configuration template `Custom` to the existing ones. Once installed, one can switch between the offline and online configurations easily as described in the last section of this document.
 
+[Walkthrough video](https://youtu.be/z8FAhZMeW0A)
+
 # Step 1: Identify the game and engine versions currently used by SPADS
 
 * Start SPADS if it isn't already running (from SPADS installation directory, enter `perl spads.pl etc/spads.conf`)
