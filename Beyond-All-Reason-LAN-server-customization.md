@@ -1,6 +1,6 @@
 This guide explains how to perform basic customization of a dedicated LAN server for Beyond All Reason. It assumes that the server was installed by following the Beyond All Reason LAN server quick install guide for [Windows](https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-LAN-server-quick-install-guide-(Windows)) or [Linux](https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-LAN-server-quick-install-guide-(Linux)).
 
-[Walkthrough video](https://youtu.be/s_23w6r5qwM)
+[Walkthrough video](https://youtu.be/e4I86R1WKag)
 
 # Step 1: Secure administrator account
 
