@@ -6,7 +6,7 @@
 
 [Beyond All Reason client configuration to connect to a LAN server](https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-client-configuration-to-connect-to-a-LAN-server)
 
-# 3) Customize LAN server
+# 3) Customize the LAN server
 
 [Beyond All Reason LAN server customization](https://github.com/Yaribz/SPADS/wiki/Beyond-All-Reason-LAN-server-customization)
 
