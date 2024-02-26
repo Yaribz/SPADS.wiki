@@ -39,6 +39,9 @@ sends a message to a player the first time he joins the battle only
 == [http://planetspads.free.fr/spads/plugins/InGameMute.zip InGameMute] ==
 adds !mute, !unmute and !mutes commands for in-game mutes
 
+== [http://planetspads.free.fr/spads/plugins/LanServer.zip LanServer] ==
+implements a lobby server running in LAN mode (allows SPADS to operate autonomously)
+
 == [http://planetspads.free.fr/spads/plugins/PreventVoteExploit.zip PreventVoteExploit] ==
 tries to prevent vote exploits using multi accounts
 
