@@ -9,6 +9,9 @@ automatically registers the lobby account used by SPADS if needed
 == [http://planetspads.free.fr/spads/plugins/AutoSpec.zip AutoSpec] ==
 automatically warns/specs unsync/unready players with configurable delays and thresholds
 
+== [http://planetspads.free.fr/spads/plugins/BarAutoUpdate.zip BarAutoUpdate] ==
+auto-update and auto-reload functionalities for various Beyond All Reason components
+
 == [http://planetspads.free.fr/spads/plugins/BarChobby.zip BarChobby] ==
 lobby protocol extension to allow BAR Chobby to display some SPADS settings in the GUI
 
