@@ -44,7 +44,7 @@ So we want our plugin to react to some private messages sent to SPADS. To do so 
 We also want our plugin to send a private message, to do so we can call the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#sayPrivate-user-message sayPrivate].
 
 Now that we have identified the API functions that we need, we can actually implement our plugin. Here is a commented implementation example of the <code>onPrivateMsg</code> callback, which will answer <code>Hello World</code> to anyone saying <code>Hello</code> in a private message to SPADS:
-<syntaxhighlight lang="python">
+```python
     # This is the callback called each time SPADS receives a private message
     #   self is the plugin object (first parameter of all plugin callbacks)
     #   userName is the name of the user sending the private message
@@ -63,8 +63,8 @@ Now that we have identified the API functions that we need, we can actually impl
         
         # We return 0 because we don't want to filter out private messages
         # for other SPADS processing
-        return 0</syntaxhighlight>
-
+        return 0
+```
 All we have to do now is adding this callback declaration in our <code>helloworld.py</code> file located in SPADS plugins directory. We obtain [http://planetspads.free.fr/spads/plugins/tutorials/helloworld.py this fully functional HelloWorld plugin].
 
 == Testing our plugin ==
@@ -89,8 +89,7 @@ We choose to make <code>words</code> a global setting (unmodifiable, not impacte
 Once we have a clear view of our configuration settings, we can start adapting the template for our needs. Since we are making a configurable plugin, this time we will download [http://planetspads.free.fr/spads/plugins/templates/commented/myconfigurableplugin.py the configurable plugin template] and its associated [http://planetspads.free.fr/spads/plugins/templates/commented/MyConfigurablePlugin.conf configuration file example].
 
 First, let's take a look at the configuration file example. This is a just a basic configuration file containing one global setting example and one preset setting example. Let's modify this file to match the configuration we chose as follows (don't forget to rename the file from <code>MyConfigurablePlugin.conf</code> to <code>ForbiddenWords.conf</code> also):
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
+```
  # This is our global setting (can't be changed without reloading the configuration)
  words:ass;asshole;bastard;bitch;cunt;fuck;motherfucker;shit;whore
   
@@ -101,9 +100,9 @@ First, let's take a look at the configuration file example. This is a just a bas
  # or by loading a preset.
  # "100" is the default value, and any integer between 0 and 140 is allowed
  immuneLevel:100|0-140
-|}
+```
 Then we must prepare the plugin template itself, by renaming it from <code>myconfigurableplugin.py</code> to <code>forbiddenwords.py</code> and editing it to replace <code>MyConfigurablePlugin</code> by <code>ForbiddenWords</code> in the source code. We must also adapt the template so that it uses the configuration settings we chose. This is done by modifying the <code>globalPluginParams</code> and <code>presetPluginParam</code> declarations as follows:
-<syntaxhighlight lang="python">
+```python
 # We define one global setting "words" and one preset setting "immuneLevel".
 # "words" has no type associated (no restriction on allowed values)
 # "immuneLevel" must be an integer or an integer range
@@ -111,19 +110,19 @@ Then we must prepare the plugin template itself, by renaming it from <code>mycon
 # setting types)
 globalPluginParams = { 'words': [] }
 presetPluginParams = { 'immuneLevel': ['integer','integerRange'] }
-</syntaxhighlight>
+```
 
 == Writing plugin code ==
 
 We want our plugin to react to messages said in the battle lobby. There is no dedicated callback for this event in [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html SPADS plugin API documentation], so we have to set up our own handler on the [http://springrts.com/dl/LobbyProtocol/ProtocolDescription.html#SAIDBATTLE:server SAIDBATTLE lobby command]. To do so we have to call the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#addLobbyCommandHandler-handlers-priority-caller addLobbyCommandHandler]. We will call this function at the end of our plugin constructor as follows, so that it will be set up directly when the plugin is loaded:
-<syntaxhighlight lang="python">
+```python
         [...]
     
         # We set up a lobby command handler on SAIDBATTLE
         spads.addLobbyCommandHandler({'SAIDBATTLE': hLobbySaidBattle})
-</syntaxhighlight>
+```
 However, if SPADS is disconnected from the lobby due to network problems for example, all lobby handlers are automatically removed. So we must re-add them each time we connect to lobby server. This can be done using the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onLobbyConnected-self-lobbyInterface onLobbyConnected] event-based callback as follows:
-<syntaxhighlight lang="python">
+```python
     # This callback is called each time we (re)connect to the lobby server
     def onLobbyConnected(self,lobbyInterface):
         
@@ -131,15 +130,15 @@ However, if SPADS is disconnected from the lobby due to network problems for exa
         # handlers are automatically removed, so we (re)set up our command
         # handler here.
         spads.addLobbyCommandHandler({'SAIDBATTLE': hLobbySaidBattle})
-</syntaxhighlight>
+```
 Also, it is a good practice to remove any handler we have added when the plugin is unloaded. To do so we must implement the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onUnload-self-context onUnload] event-based callback as follows:
-<syntaxhighlight lang="python">
+```python
     # This callback is called when the plugin is unloaded
     def onUnload(self,reason):
         
         # We remove our lobby command handler when the plugin is unloaded
         spads.removeLobbyCommandHandler(['SAIDBATTLE'])
-</syntaxhighlight>
+```
 Finally, we have to implement our <code>SAIDBATTLE</code> handler <code>hLobbySaidBattle</code>. In this handler we need to perform following operations:
 * skip processing if the user is the autohost itself: we need to access SPADS configuration to compare the user name with the [http://planetspads.free.fr/spads/doc/spadsDoc_All.html#global:lobbyLogin lobbyLogin] setting value. So we will need the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#getSpadsConf getSpadsConf].
 * perform processing according to our configuration (<code>words</code> and <code>immuneLevel</code> settings): we need to access our plugin configuration, so we will need the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#getPluginConf-pluginName-caller getPluginConf].
@@ -148,7 +147,7 @@ Finally, we have to implement our <code>SAIDBATTLE</code> handler <code>hLobbySa
 * send a [http://springrts.com/dl/LobbyProtocol/ProtocolDescription.html#KICKFROMBATTLE:client KICKFROMBATTLE] lobby command to kick a user: we will use the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#queueLobbyCommand-lobbyCommand queueLobbyCommand].
 
 Here is a commented implementation example of this <code>hLobbySaidBattle</code> handler, which will kick any non-privileged user saying a forbidden word in the battle lobby:
-<syntaxhighlight lang="python">
+```python
 # This is the handler we set up on SAIDBATTLE lobby command.
 # It is called each time a player says something in the battle lobby.
 #   command is the lobby command name (SAIDBATTLE)
@@ -186,13 +185,13 @@ def hLobbySaidBattle(command,user,message):
                     
             # We quit the foreach loop (no need to test other forbidden word)
             break
-</syntaxhighlight>
+```
 
 As we are using regular expressions in our plugin code, we must not forget to import the <code>re</code> Python module at the start of our plugin:
-<syntaxhighlight lang="python">
+```python
 # Import the regular expression module to check for forbidden words
 import re
-</syntaxhighlight>
+```
 Once we put all that together, we obtain [http://planetspads.free.fr/spads/plugins/tutorials/forbiddenwords.py this fully functional ForbiddenWords] plugin and [http://planetspads.free.fr/spads/plugins/tutorials/ForbiddenWords.conf its associated configuration file].
 
 == Testing our plugin ==
@@ -214,41 +213,38 @@ This time we need to download 4 files to prepare our plugin: [http://planetspads
 As usual, we rename these files to match our plugin name: <code>MyNewCommandPlugin</code> --> <code>TimePlugin</code>. Then we edit the plugin template <code>timeplugin.py</code> and replace <code>MyNewCommandPlugin</code> by <code>TimePlugin</code> in the source code, and we do the same for the plugin configuration template <code>TimePlugin.conf</code>, so that the <code>commandsFile</code> and <code>helpFile</code> settings are consistent with the files we just renamed.
 
 Then we can edit our command rights requirements configuration file: <code>TimePluginCmd.conf</code>. This file uses the same syntax as the standard SPADS <code>commands.conf</code> file. The template provides a default command <code>myCommand</code> with no requirement. We will just rename this command to <code>time</code>:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
- # Anyone can call our command from anywhere
- [time]
- ::|0:
-|}
+```
+  # Anyone can call our command from anywhere
+  [time]
+  ::|0:
+```
 Now we need to write the help information for our new command. This is done in the file <code>TimePluginHelp.dat</code>. This file uses the same syntax as the standard SPADS <code>help.dat</code> file, and the template provides a help example for a command <code>myCommand</code> as a syntax reminder. After each command declaration, the first line is the command syntax description, and the other lines are optional usage examples. Let's replace this help example with our own help information for our basic <code>!time</code> command:
-{|style="margin-top: 10px; margin-left: 40px; background-color: #38474E; border: 1px solid black; border-color: #20292E" |
-|
- [time]
- <nowiki>!</nowiki>time - This command just prints current time
-|}
-
+```
+  [time]
+  <nowiki>!</nowiki>time - This command just prints current time
+```
 == Writing plugin code ==
 
 The new-command plugin template that we used to initialize our plugin already defines a new command named <code>myCommand</code>, so all we have to do is to edit our plugin file ( <code>timeplugin.py</code> ) and replace this command by our own <code>time</code> command:
 
 First, let's modify the code which sets up the new SPADS command handler using the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#addSpadsCommandHandler-handlers-replace-0 addSpadsCommandHandler]. This call is located in the plugin constructor. We edit it so that it becomes:
-<syntaxhighlight lang="python">
+```python
         [...]
         # We declare our new command and the associated handler
         spads.addSpadsCommandHandler({'time': hSpadsTime})
         [...]
-</syntaxhighlight>
+```
 We must modify the same way the code which removes this SPADS handler using the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#removeSpadsCommandHandler-commands removeSpadsCommandHandler] in the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onUnload-self-context onUnload] event-based callback:
-<syntaxhighlight lang="python">
+```python
         [...]
         # We remove our new command handler
         spads.removeSpadsCommandHandler(['time'])
         [...]
-</syntaxhighlight>
+```
 Finally, we must replace the handler example <code>hMyCommand</code> by our own handler <code>hSpadsTime</code>. In order to answer to the user issuing the command, we can use the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#answer-message answer], which will send an answer message to the user in the same way he sent the command (private message, battle lobby...).
 
 Here is an implementation example for this basic command:
-<syntaxhighlight lang="python">
+```python
 # This is the handler for our new command
 def hSpadsTime(source,user,params,checkOnly):
 
@@ -265,13 +261,13 @@ def hSpadsTime(source,user,params,checkOnly):
     # We call the API function "answer" to send back the response to the user who called the command
     # using same canal as he used (private message, battle lobby, in game message...)
     spads.answer("Current local time: %s" % current_time_string)
-</syntaxhighlight>
+```
 
 As we are retrieving current time in our plugin code, we must not forget to import the <code>datetime</code> Python module at the start of our plugin:
-<syntaxhighlight lang="python">
+```python
 # Import the datetime module so we can get current time for our !time command
 import datetime
-</syntaxhighlight>
+```
 Once we put all that together, we obtain [http://planetspads.free.fr/spads/plugins/tutorials/timeplugin.py this fully functional TimePlugin] plugin, and its associated [http://planetspads.free.fr/spads/plugins/tutorials/TimePlugin.conf configuration file], [http://planetspads.free.fr/spads/plugins/tutorials/TimePluginCmd.conf command rights configuration file] and [http://planetspads.free.fr/spads/plugins/tutorials/TimePluginHelp.dat command help file].
 
 == Testing our plugin ==
