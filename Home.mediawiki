@@ -1,8 +1,9 @@
 = SPADS links =
 
 == Support ==
+*[https://github.com/Yaribz/SPADS/blob/master/INSTALL.md Installation]
 *[https://springrts.com/phpbb/viewtopic.php?f=1&t=17130 Discussion in Spring forums]
-*[http://github.com/Yaribz/SPADS/issues Issue tracker]
+*[https://github.com/Yaribz/SPADS/issues Issue tracker]
 
 == Reference documents ==
 *[http://planetspads.free.fr/spads/doc/spadsDoc.html Commands and settings reference guide]
