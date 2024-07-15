@@ -29,7 +29,3 @@
 *[http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html Plugin API documentation]
 *[https://github.com/Yaribz/SPADS/wiki/SPADS-plugin-development Plugin development tutorials (Perl)]
 *[https://github.com/Yaribz/SPADS/wiki/SPADS-plugin-development-(Python) Plugin development tutorials (Python)]
-
-__NOTOC__
-[[Category:Autohosts]]
-[[Category:SPADS]]
