@@ -1,4 +1,4 @@
-This page lists all official SPADS plugins, with basic descriptions (more information is usually available in the README file of the plugin). Refer to [http://springrts.com/wiki/SPADS_plugin_install_notes SPADS plugin install notes] for installation instructions.
+This page lists all official SPADS plugins, with basic descriptions (more information is usually available in the README file of the plugin). Refer to [https://github.com/Yaribz/SPADS/wiki/SPADS-plugin-install-notes SPADS plugin install notes] for installation instructions.
 
 == [http://planetspads.free.fr/spads/plugins/AutoPauseOnVote.pm AutoPauseOnVote] ==
 automatically pauses the game when a vote is called
@@ -62,6 +62,3 @@ implements Springie/Zero-K lobby protocol extension
 
 == [http://planetspads.free.fr/spads/plugins/ZeroK.zip ZeroK] ==
 implements Zero-K specific functionalities
-
-__NOTOC__
-[[Category:SPADS]]
