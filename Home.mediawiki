@@ -8,12 +8,12 @@
 == Reference documents ==
 *[http://planetspads.free.fr/spads/doc/spadsDoc.html Commands and settings reference guide]
 *[http://planetspads.free.fr/spads/conf/templates/ Configuration templates]
-*[http://springrts.com/wiki/SPADS_official_plugins_list Official plugins list]
+*[https://github.com/Yaribz/SPADS/wiki/SPADS-official-plugins-list Official plugins list]
 
 == Memos ==
-*[http://springrts.com/wiki/SPADS_update_procedure_for_new_Spring_version SPADS update procedure for new Spring version]
+*[https://github.com/Yaribz/SPADS/wiki/SPADS-update-procedure-for-new-Spring-version SPADS update procedure for new Spring version]
 *[https://github.com/Yaribz/SPADS/blob/master/UPDATE.md Manual procedure for major SPADS update]
-*[http://springrts.com/wiki/SPADS_plugin_install_notes Plugin installation notes]
+*[https://github.com/Yaribz/SPADS/wiki/SPADS-plugin-install-notes Plugin installation notes]
 *[https://github.com/Yaribz/SPADS/wiki/Balancing-teams-on-a-LAN-server Balancing teams on a LAN server]
 
 == Beyond All Reason specific ==
@@ -27,8 +27,8 @@
 *[https://github.com/Yaribz/SPADS Source code]
 *[http://planetspads.free.fr/spads/repository/CHANGELOG Detailed changelog]
 *[http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html Plugin API documentation]
-*[http://springrts.com/wiki/SPADS_plugin_development Plugin development tutorials (Perl)]
-*[http://springrts.com/wiki/SPADS_plugin_development_(Python) Plugin development tutorials (Python)]
+*[https://github.com/Yaribz/SPADS/wiki/SPADS-plugin-development Plugin development tutorials (Perl)]
+*[https://github.com/Yaribz/SPADS/wiki/SPADS-plugin-development-(Python) Plugin development tutorials (Python)]
 
 __NOTOC__
 [[Category:Autohosts]]
