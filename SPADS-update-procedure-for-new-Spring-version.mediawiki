@@ -25,4 +25,3 @@ This document describes how to (re)configure SPADS regarding Spring version.
 *restart SPADS
 
 __NOTOC__
-[[Category:SPADS]]
