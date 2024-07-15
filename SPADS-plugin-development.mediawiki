@@ -84,16 +84,16 @@ Once we have a clear view of our configuration settings, we can start adapting t
 
 First, let's take a look at the configuration file example. This is a just a basic configuration file containing one global setting example and one preset setting example. Let's modify this file to match the configuration we chose as follows (don't forget to rename the file from <code>MyConfigurablePlugin.conf</code> to <code>ForbiddenWords.conf</code> also):
 ```
- # This is our global setting (can't be changed without reloading the configuration)
- words:ass;asshole;bastard;bitch;cunt;fuck;motherfucker;shit;whore
- 
- # We must define our preset setting in the default preset at least
- [default]
- 
- # This is our preset setting, which can be changed with "!plugin ... set ..."
- # or by loading a preset.
- # "100" is the default value, and any integer between 0 and 140 is allowed
- immuneLevel:100|0-140
+# This is our global setting (can't be changed without reloading the configuration)
+words:ass;asshole;bastard;bitch;cunt;fuck;motherfucker;shit;whore
+
+# We must define our preset setting in the default preset at least
+[default]
+
+# This is our preset setting, which can be changed with "!plugin ... set ..."
+# or by loading a preset.
+# "100" is the default value, and any integer between 0 and 140 is allowed
+immuneLevel:100|0-140
 ```
 Then we must prepare the plugin template itself, by renaming it from <code>MyConfigurablePlugin.pm</code> to <code>ForbiddenWords.pm</code> and editing it to replace <code>MyConfigurablePlugin</code> by <code>ForbiddenWords</code> in the source code. We must also adapt the template so that it uses the configuration settings we chose. This is done by modifying the <code>%globalPluginParams</code> and <code>%presetPluginParam</code> declarations as follows:
 ```perl
@@ -213,14 +213,14 @@ As usual, we rename these files to match our plugin name: <code>MyNewCommandPlug
 
 Then we can edit our command rights requirements configuration file: <code>TimePluginCmd.conf</code>. This file uses the same syntax as the standard SPADS <code>commands.conf</code> file. The template provides a default command <code>myCommand</code> with no requirement. We will just rename this command to <code>time</code>:
 ```
- # Anyone can call our command from anywhere
- [time]
- ::|0:
+# Anyone can call our command from anywhere
+[time]
+::|0:
 ```
 Now we need to write the help information for our new command. This is done in the file <code>TimePluginHelp.dat</code>. This file uses the same syntax as the standard SPADS <code>help.dat</code> file, and the template provides a help example for a command <code>myCommand</code> as a syntax reminder. After each command declaration, the first line is the command syntax description, and the other lines are optional usage examples. Let's replace this help example with our own help information for our basic <code>!time</code> command:
 ```
- [time]
- <nowiki>!</nowiki>time - This command just prints current time
+[time]
+<nowiki>!</nowiki>time - This command just prints current time
 ```
 
 == Writing plugin code ==
