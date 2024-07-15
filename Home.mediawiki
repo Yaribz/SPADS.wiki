@@ -1,5 +1,3 @@
-= SPADS links =
-
 == Support ==
 *[https://github.com/Yaribz/SPADS/blob/master/INSTALL.md Installation]
 *[https://springrts.com/phpbb/viewtopic.php?f=1&t=17130 Discussion in Spring forums]
