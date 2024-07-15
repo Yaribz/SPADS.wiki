@@ -220,7 +220,7 @@ Then we can edit our command rights requirements configuration file: <code>TimeP
 Now we need to write the help information for our new command. This is done in the file <code>TimePluginHelp.dat</code>. This file uses the same syntax as the standard SPADS <code>help.dat</code> file, and the template provides a help example for a command <code>myCommand</code> as a syntax reminder. After each command declaration, the first line is the command syntax description, and the other lines are optional usage examples. Let's replace this help example with our own help information for our basic <code>!time</code> command:
 ```
 [time]
-<nowiki>!</nowiki>time - This command just prints current time
+!time - This command just prints current time
 ```
 
 == Writing plugin code ==
