@@ -1,6 +1,6 @@
 = Introduction =
 
-SPADS is an autohost system coded in Perl, it supports both Perl and Python plugins. This tutorial deals with Perl plugin development only (for Python plugin development another tutorial is available [https://springrts.com/wiki/SPADS_plugin_development_(Python) here]).
+SPADS is an autohost system coded in Perl, it supports both Perl and Python plugins. This tutorial deals with Perl plugin development only (for Python plugin development another tutorial is available [https://github.com/Yaribz/SPADS/wiki/SPADS-plugin-development-(Python) here]).
 
 SPADS plugins are object-oriented modules. It is strongly recommended to already know Perl basics before starting Perl plugin development (a brief introduction to Perl is available [https://perldoc.perl.org/perlintro here]).
 
@@ -268,5 +268,3 @@ Once we put all that together, we obtain [http://planetspads.free.fr/spads/plugi
 To test our plugin, we have to put the plugin module and the plugin help file in [http://planetspads.free.fr/spads/doc/spadsDoc_All.html#global:pluginsDir SPADS plugins directory], and the 2 configuration files in [http://planetspads.free.fr/spads/doc/spadsDoc_All.html#global:etcDir SPADS etc directory].
 
 Then we load the plugin as follows: <code>!plugin TimePlugin load</code>. And finally, we can try to say !time in a private message to SPADS or in the battle lobby, and SPADS should answer giving current local time. Our <code>!time</code> command help should also appear in <code>!help</code> and <code>!help time</code> outputs.
-
-[[Category:SPADS]]
