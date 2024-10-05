@@ -15,6 +15,9 @@ auto-update and auto-reload functionalities for various Beyond All Reason compon
 == [http://planetspads.free.fr/spads/plugins/BarChobby.zip BarChobby] ==
 lobby protocol extension to allow BAR Chobby to display some SPADS settings in the GUI
 
+== [http://planetspads.free.fr/spads/plugins/ChangeLogLevel.zip ChangeLogLevel] ==
+adds !setLogLevel command to change log level of various SPADS components dynamically
+
 == [http://planetspads.free.fr/spads/plugins/ClientStatusEvents.zip ClientStatusEvents] ==
 extends the plugin API with new event-based callbacks on client status changes
 
