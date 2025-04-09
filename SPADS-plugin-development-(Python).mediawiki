@@ -115,30 +115,46 @@ presetPluginParams = { 'immuneLevel': ['integer','integerRange'] }
 
 == Writing plugin code ==
 
-We want our plugin to react to messages said in the battle lobby. There is no dedicated callback for this event in [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html SPADS plugin API documentation], so we have to set up our own handler on the [http://springrts.com/dl/LobbyProtocol/ProtocolDescription.html#SAIDBATTLE:server SAIDBATTLE lobby command]. To do so we have to call the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#addLobbyCommandHandler-handlers-priority-caller-isPreCallback addLobbyCommandHandler]. We will call this function at the end of our plugin constructor as follows, so that it will be set up directly when the plugin is loaded:
+We want our plugin to react to messages said in the battle lobby. There is no dedicated callback for this event in the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#Event-based-callbacks SPADS plugin API], so we have to add our own handler for the [http://springrts.com/dl/LobbyProtocol/ProtocolDescription.html#SAIDBATTLE:server SAIDBATTLE lobby command]. To do so we use the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#addLobbyCommandHandler-handlers-priority-caller-isPreCallback addLobbyCommandHandler]. We will call this function at the end of our plugin constructor, so that our callback will be added automatically when the plugin is loaded:
 ```python
         [...]
-    
-        # We set up a lobby command handler on SAIDBATTLE
+        
+        # We add our lobby command handler for SAIDBATTLE
         spads.addLobbyCommandHandler({'SAIDBATTLE': hLobbySaidBattle})
 ```
-However, if SPADS is disconnected from the lobby due to network problems for example, all lobby handlers are automatically removed. So we must re-add them each time we connect to lobby server. This can be done using the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onLobbyConnected-self-lobbyInterface onLobbyConnected] event-based callback as follows:
+Whenever SPADS is disconnected from the lobby server due to network problems for example, all lobby command handlers are automatically removed. That's why lobby command handlers must be (re)added every time a connection to the lobby server is (re)established. This can be done by using the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onLobbySynchronized-self-lobbyInterface onLobbySynchronized] event-based callback as follows:
 ```python
-    # This callback is called each time we (re)connect to the lobby server
-    def onLobbyConnected(self,lobbyInterface):
+    # This callback is called every time the connection to the lobby server is
+    # (re)established, just after all initial lobby synchronization commands
+    # have been received.
+    def onLobbySynchronized(self,lobbyInterface):
         
         # When we are disconnected from the lobby server, all lobby command
-        # handlers are automatically removed, so we (re)set up our command
-        # handler here.
+        # handlers are automatically removed, so we (re)add our command handler
+        # every time we (re)connect to the lobby server.
         spads.addLobbyCommandHandler({'SAIDBATTLE': hLobbySaidBattle})
+```
+However, if we leave these two <code>addLobbyCommandHandler</code> calls like that, there will be a problem when the plugin is loaded while SPADS is not connected to the lobby server (for example at SPADS startup, if the plugin is configured to be autoloaded). Indeed, in this case our handler will be added twice: once from the plugin constructor when the plugin is loaded, and then a second time from the <code>onLobbySynchronized</code> callback when SPADS connects to the lobby server. This would cause SPADS to generate a warning message. One way to fix this problem consists in modifying the <code>addLobbyCommandHandler</code> call that we added previously in the plugin constructor so that it is only executed if SPADS is currently connected to the lobby server. The [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#getLobbyState getLobbyState] accessor can be used to retrieve the current lobby connection state and conditionally add our lobby command handler at the end of our plugin constructor as follows:
+```python
+        # If SPADS is already connected and synchronized with the lobby server,
+        # then we add our lobby command handler for SAIDBATTLE. Else this will
+        # be done later by our "onLobbySynchronized" callback (once the
+        # connection to the lobby server is established).
+        if spads.getLobbyState() >= spads.LOBBY_STATE_SYNCHRONIZED():
+            spads.addLobbyCommandHandler({'SAIDBATTLE': hLobbySaidBattle})
 ```
 Also, it is a good practice to remove any handler we have added when the plugin is unloaded. To do so we must implement the [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#onUnload-self-context onUnload] event-based callback as follows:
 ```python
     # This callback is called when the plugin is unloaded
     def onUnload(self,reason):
         
-        # We remove our lobby command handler when the plugin is unloaded
-        spads.removeLobbyCommandHandler(['SAIDBATTLE'])
+        # If SPADS is currently connected and synchronized with the lobby server,
+        # then we must remove our lobby command handler.
+        if spads.getLobbyState() >= spads.LOBBY_STATE_SYNCHRONIZED():
+            spads.removeLobbyCommandHandler(['SAIDBATTLE'])
+        
+        # We log a notice message when the plugin is unloaded
+        spads.slog("Plugin unloaded",3)
 ```
 Finally, we have to implement our <code>SAIDBATTLE</code> handler <code>hLobbySaidBattle</code>. In this handler we need to perform following operations:
 * skip processing if the user is the autohost itself: we need to access SPADS configuration to compare the user name with the [http://planetspads.free.fr/spads/doc/spadsDoc_All.html#global:lobbyLogin lobbyLogin] setting value. So we will need the plugin API function [http://planetspads.free.fr/spads/doc/spadsPluginApiDoc.html#getSpadsConf getSpadsConf].
@@ -149,7 +165,7 @@ Finally, we have to implement our <code>SAIDBATTLE</code> handler <code>hLobbySa
 
 Here is a commented implementation example of this <code>hLobbySaidBattle</code> handler, which will kick any non-privileged user saying a forbidden word in the battle lobby:
 ```python
-# This is the handler we set up on SAIDBATTLE lobby command.
+# This is the handler we set up for the SAIDBATTLE lobby command.
 # It is called each time a player says something in the battle lobby.
 #   command is the lobby command name (SAIDBATTLE)
 #   user is the name of the user who said something in the battle lobby
@@ -173,7 +189,7 @@ def hLobbySaidBattle(command,user,message):
     
     # We put the forbidden words in a list
     forbiddenWords = pluginConf['words'].split(';')
-            
+    
     # We test each forbidden word
     for forbiddenWord in forbiddenWords:
         
@@ -183,7 +199,7 @@ def hLobbySaidBattle(command,user,message):
             # Then we kick the user from the battle lobby
             spads.sayBattle("Kicking %s from battle (watch your language!)" % user)
             spads.queueLobbyCommand(["KICKFROMBATTLE",user])
-                    
+            
             # We quit the foreach loop (no need to test other forbidden word)
             break
 ```
