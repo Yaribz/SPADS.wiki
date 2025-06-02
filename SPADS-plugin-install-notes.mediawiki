@@ -18,7 +18,7 @@ All other files must be moved into [http://planetspads.free.fr/spads/doc/spadsDo
 
 If you want this plugin to be automatically loaded when SPADS starts, you must add the plugin name to the [http://planetspads.free.fr/spads/doc/spadsDoc_All.html#global:autoLoadPlugins auto-loaded plugins setting].
 
-If you want to load the plugin manually, you can use following command: "!plugin <pluginName> load"
+If you want to load the plugin manually, you can use following command: <nowiki>"!plugin <pluginName> load"</nowiki>
 
 == Check ==
 
