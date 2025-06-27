@@ -39,6 +39,9 @@ changes rotation map list automatically according to battle context
 == [http://planetspads.free.fr/spads/plugins/FirstWelcomeMsg.zip FirstWelcomeMsg] ==
 sends a message to a player the first time he joins the battle only
 
+== [http://planetspads.free.fr/spads/plugins/FixIds.zip FixIds] ==
+adds !fixId command to fix player IDs automatically in lobby
+
 == [http://planetspads.free.fr/spads/plugins/InGameMute.zip InGameMute] ==
 adds !mute, !unmute and !mutes commands for in-game mutes
 
