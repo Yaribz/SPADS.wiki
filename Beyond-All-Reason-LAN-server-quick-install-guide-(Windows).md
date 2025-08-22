@@ -22,7 +22,7 @@ This quick install guide explains how to install a fully operational dedicated L
       tar xf spadsInstaller.tar && del spadsInstaller.tar
       perl spadsInstaller.pl --auto BarLanServer
 
-  **Note 1:** You may have to relaunch the installer after it self-updated.
+  **Note 1:** You may have to relaunch the installer several times after it self-updated.
 
   **Note 2:** Installation may take a long time, depending on your Internet connection speed.
 
