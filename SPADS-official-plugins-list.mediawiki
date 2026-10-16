@@ -12,6 +12,12 @@ automatically warns/specs unsync/unready players with configurable delays and th
 == [http://planetspads.free.fr/spads/plugins/BarAutoUpdate.zip BarAutoUpdate] ==
 auto-update and auto-reload functionalities for various Beyond All Reason components
 
+== [http://planetspads.free.fr/spads/plugins/BarCliPerf.zip BarCliPerf] ==
+provides real time system and performance data regarding Beyond All Reason players
+
+== [http://planetspads.free.fr/spads/plugins/BarLuaMsg.pm BarLuaMsg] ==
+parses Beyond All Reason Lua messages
+
 == [http://planetspads.free.fr/spads/plugins/BarChobby.zip BarChobby] ==
 lobby protocol extension to allow BAR Chobby to display some SPADS settings in the GUI
 
